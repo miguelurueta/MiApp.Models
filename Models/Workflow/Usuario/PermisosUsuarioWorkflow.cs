@@ -203,6 +203,9 @@ namespace MiApp.Models.Models.Workflow.Usuario
 
         [Required]
         public int UTIL_CONSULTA_FJUJOS_TAREA { get; set; }
+
+        [Required]
+        public int UTIL_SII_MODULO_MIGRACION { get; set; }
     }
 
 }

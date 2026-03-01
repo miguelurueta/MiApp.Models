@@ -83,5 +83,7 @@ namespace MiApp.Models.Models.Radicacion.PlantillaRadicado
 
         [Required]
         public int utilConseTipoRad { get; set; }
+        [Required]
+        public int util_default_radicado { get; set; }  
     }
 }

@@ -22,8 +22,8 @@ namespace MiApp.Models.Models.Radicacion.PlantillaRadicado
         public required string NOMBRE_CAMPO { get; set; }
 
         [Required]
-        [StringLength(120)]
-        public required int TIPO_SCRIPT { get; set; }
+        [StringLength(120)] 
+        public required string TIPO_SCRIPT { get; set; }
 
         [Required]
         [StringLength(120)]
