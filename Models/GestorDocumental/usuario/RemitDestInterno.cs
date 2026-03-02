@@ -90,13 +90,16 @@ namespace MiApp.Models.Models.GestorDocumental.usuario
         public required string Direccion { get; set; }
         public DateTime? Fecha_Limite_Acceso { get; set; }
 
-        
-
+       
         [Required]
         public int Relacion_Workflow_Extend { get; set; }
 
         [Required]
         [StringLength(120)]
         public required string Relacion_Workflow_Login_Extend { get; set; }
+        [Required]
+        public int estado_radicacion_correspondencia { get; set; }
+        [Required]
+        public int estado_reasignacion_correspondencia { get; set; }
     }
 }

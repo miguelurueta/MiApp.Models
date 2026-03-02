@@ -81,6 +81,12 @@
         [Required]
         [StringLength(10)]
         public required string defaultDbAlias { get; set; }
+        [Required]
+        public int RequiereSegundoFactor { get; set; }
+        [Required]
+        public int SecondFactorProviderType { get; set; }
+        [Required]
+        public int SegundoFactorTiempoExpira { get; set; }
     }
 
 }
