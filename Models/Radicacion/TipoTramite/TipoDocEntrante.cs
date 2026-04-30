@@ -78,6 +78,15 @@ namespace MiApp.Models.Models.Radicacion.TipoTramite
         public int util_producion_documental { get; set; }
 
         [Required]
+        public int util_envio_correo_certificado { get; set; }
+
+        [Required]
+        public int util_firma_digital_protocolo_respuesta { get; set; }
+
+        [Required]
+        public int util_agrega_digital_protocolo_respuesta { get; set; }
+
+        [Required]
         public int tipo_tramite_entrante_saliente { get; set; }
 
         public int? ra_auto_registro_expediente_id_auto_registro { get; set; }
