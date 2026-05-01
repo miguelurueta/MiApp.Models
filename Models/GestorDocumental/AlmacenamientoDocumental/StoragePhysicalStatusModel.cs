@@ -1,0 +1,14 @@
+using System;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Enums;
+
+namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
+{
+    public sealed class StoragePhysicalStatusModel
+    {
+        public required string RequestId { get; init; }
+        public long IdAlmacen { get; init; }
+        public StorageDocumentState Estado { get; init; }
+        public string? ErrorMessage { get; init; }
+        public DateTime FechaActualizacion { get; init; }
+    }
+}
