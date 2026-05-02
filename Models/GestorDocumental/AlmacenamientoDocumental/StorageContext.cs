@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
@@ -12,5 +13,9 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public required string RutaTemporalId { get; init; }
         public required string NombreDocumento { get; init; }
         public required IReadOnlyList<string> ArchivosTemporales { get; init; }
+        public AlmacenarDocumentoCommand? Command { get; set; }
+        public IReadOnlyList<string> PreindexValues { get; set; } = Array.Empty<string>();
+        public IReadOnlyList<GabineteFieldMetadata> GabineteFieldsMetadata { get; set; } = Array.Empty<GabineteFieldMetadata>();
+        public StorageOptionsModel? ResolvedOptions { get; set; }
     }
 }
