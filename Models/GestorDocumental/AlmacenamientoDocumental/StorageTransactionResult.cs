@@ -5,6 +5,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
 {
     public sealed class StorageTransactionResult
     {
+        public long IdAlmacen { get; init; }
         public required StorageIdentityReservationResult IdentityReservation { get; init; }
         public long? IdRegistroProduccionDocumental { get; init; }
         public bool Success { get; init; }

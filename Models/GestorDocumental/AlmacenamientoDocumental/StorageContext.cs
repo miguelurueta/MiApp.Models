@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
@@ -19,4 +19,3 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public StorageOptionsModel? ResolvedOptions { get; set; }
     }
 }
-
