@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
-using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Enums;
 
 namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
 {
@@ -18,7 +17,5 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public WorkflowStorageDto? Workflow { get; init; }
         public string? FullText { get; init; }
         public int NumeroPaginasDeclaradas { get; init; }
-        public TipoAlmacenamientoEnum TipoAlmacenamiento { get; init; } = TipoAlmacenamientoEnum.Manual;
-        public bool EvaluarCamposObligatorios { get; init; }
     }
 }
