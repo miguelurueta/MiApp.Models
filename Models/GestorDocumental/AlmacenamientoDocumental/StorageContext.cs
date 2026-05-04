@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
 
 namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
 {
@@ -15,6 +16,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public required IReadOnlyList<string> ArchivosTemporales { get; init; }
         public AlmacenarDocumentoCommand? Command { get; set; }
         public IReadOnlyList<string> PreindexValues { get; set; } = Array.Empty<string>();
+        public IReadOnlyList<CampoIndexacionDto> EffectiveCamposIndexacion { get; set; } = Array.Empty<CampoIndexacionDto>();
         public IReadOnlyList<GabineteFieldMetadata> GabineteFieldsMetadata { get; set; } = Array.Empty<GabineteFieldMetadata>();
         public StorageOptionsModel? ResolvedOptions { get; set; }
     }
