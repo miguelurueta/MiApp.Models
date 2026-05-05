@@ -16,6 +16,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public required string RutaTemporalId { get; init; }
         public required string NombreDocumento { get; init; }
         public required IReadOnlyList<string> ArchivosTemporales { get; init; }
+        public string? IpTrans { get; set; }
         public AlmacenarDocumentoCommand? Command { get; set; }
         public IReadOnlyList<string> PreindexValues { get; set; } = Array.Empty<string>();
         public IReadOnlyList<CampoIndexacionDto> EffectiveCamposIndexacion { get; set; } = Array.Empty<CampoIndexacionDto>();
