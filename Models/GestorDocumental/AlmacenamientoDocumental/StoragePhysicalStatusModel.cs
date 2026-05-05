@@ -1,5 +1,6 @@
-using System;
+﻿using System;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Enums;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.ExpedienteXml;
 
 namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
 {
@@ -11,5 +12,8 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public StorageDocumentState Estado { get; init; }
         public string? ErrorMessage { get; init; }
         public DateTime FechaActualizacion { get; init; }
+        public ExpedienteIndiceXmlUpdateResult? ExpedienteIndiceXmlResult { get; init; }
+        public string? InconsistenciaPostCommit { get; init; }
     }
 }
+
