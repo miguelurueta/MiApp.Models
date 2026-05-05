@@ -1,6 +1,7 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Metadata;
 
 namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
 {
@@ -19,5 +20,6 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public IReadOnlyList<CampoIndexacionDto> EffectiveCamposIndexacion { get; set; } = Array.Empty<CampoIndexacionDto>();
         public IReadOnlyList<GabineteFieldMetadata> GabineteFieldsMetadata { get; set; } = Array.Empty<GabineteFieldMetadata>();
         public StorageResolvedOptionsModel? ResolvedOptions { get; set; }
+        public StorageDocumentPhysicalMetadata? PhysicalMetadata { get; set; }
     }
 }
