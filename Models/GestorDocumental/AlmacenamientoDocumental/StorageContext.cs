@@ -18,6 +18,6 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public IReadOnlyList<string> PreindexValues { get; set; } = Array.Empty<string>();
         public IReadOnlyList<CampoIndexacionDto> EffectiveCamposIndexacion { get; set; } = Array.Empty<CampoIndexacionDto>();
         public IReadOnlyList<GabineteFieldMetadata> GabineteFieldsMetadata { get; set; } = Array.Empty<GabineteFieldMetadata>();
-        public StorageOptionsModel? ResolvedOptions { get; set; }
+        public StorageResolvedOptionsModel? ResolvedOptions { get; set; }
     }
 }
