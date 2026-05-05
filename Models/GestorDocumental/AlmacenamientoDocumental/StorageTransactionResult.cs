@@ -1,4 +1,5 @@
 using System;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Expediente;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Enums;
 
 namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
@@ -15,5 +16,6 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public long DuracionMs { get; init; }
         public bool DiskUsageUpdated { get; init; }
         public bool WorkflowLogInserted { get; init; }
+        public ExpedienteUnidadLegacyResult? ExpedienteUnidadResult { get; init; }
     }
 }
