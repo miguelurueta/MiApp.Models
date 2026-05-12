@@ -13,6 +13,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public required int Carpeta { get; init; }
         public required string Usuario { get; init; }
         public required DateTime Fecha { get; init; }
+        public required string Hora { get; init; }
         public required Dictionary<string, object?> CamposDinamicos { get; init; }
     }
 }

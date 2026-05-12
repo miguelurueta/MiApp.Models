@@ -23,6 +23,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public IReadOnlyList<GabineteFieldMetadata> GabineteFieldsMetadata { get; set; } = Array.Empty<GabineteFieldMetadata>();
         public StorageResolvedOptionsModel? ResolvedOptions { get; set; }
         public StorageDocumentPhysicalMetadata? PhysicalMetadata { get; set; }
+        public StorageExtensionClassificationModel? ExtensionClassification { get; set; }
         public ExpedienteUnidadLegacyResult? ExpedienteUnidadResult { get; set; }
     }
 }
