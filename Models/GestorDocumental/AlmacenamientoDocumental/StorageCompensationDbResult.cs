@@ -8,6 +8,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public bool DiskUsageReverted { get; init; }
         public bool GabineteDeleted { get; init; }
         public bool InventarioAnnulled { get; init; }
+        public bool IndiceElectronicoDeleted { get; init; }
         public bool ExpedienteReverted { get; init; }
         public bool UnidadReverted { get; init; }
         public bool WorkflowLogDeleted { get; init; }

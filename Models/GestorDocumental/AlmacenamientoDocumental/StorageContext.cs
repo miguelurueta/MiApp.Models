@@ -24,6 +24,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public StorageResolvedOptionsModel? ResolvedOptions { get; set; }
         public StorageDocumentPhysicalMetadata? PhysicalMetadata { get; set; }
         public StorageExtensionClassificationModel? ExtensionClassification { get; set; }
+        public StorageResolvedDescriptorsModel? ResolvedDescriptors { get; set; }
         public ExpedienteUnidadLegacyResult? ExpedienteUnidadResult { get; set; }
     }
 }
