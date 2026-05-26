@@ -19,5 +19,9 @@ namespace MiApp.Models.Models.GestorDocumental.EliminarDocumento
         public bool HasSharedDocumentRelation { get; init; }
         public long SharedDocumentRecordId { get; init; }
         public bool IsSharedDocumentRecordActive { get; init; }
+        public bool HasProduccionRecord { get; init; }
+        public long ProduccionRecordId { get; init; }
+        public bool HasRadicadoRelacion { get; init; }
+        public string? RadicadoRelacionado { get; init; }
     }
 }
