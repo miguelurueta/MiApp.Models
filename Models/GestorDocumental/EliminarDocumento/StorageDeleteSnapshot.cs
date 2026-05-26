@@ -16,5 +16,8 @@ namespace MiApp.Models.Models.GestorDocumental.EliminarDocumento
         public int SignedVersionsCount { get; init; }
         public bool IsSignedDocument { get; init; }
         public string? LastOperation { get; init; }
+        public bool HasSharedDocumentRelation { get; init; }
+        public long SharedDocumentRecordId { get; init; }
+        public bool IsSharedDocumentRecordActive { get; init; }
     }
 }
