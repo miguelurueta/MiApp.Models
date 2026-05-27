@@ -8,6 +8,7 @@ namespace MiApp.Models.Models.GestorDocumental.EliminarDocumento
         public long IdAlmacen { get; init; }
         public string NombreGabinete { get; init; } = string.Empty;
         public int Disco { get; init; }
+        public int Carpeta { get; init; }
         public int PaginasLiberadas { get; init; }
         public long ProduccionRecordId { get; init; }
         public long? InventarioRecordId { get; init; }
