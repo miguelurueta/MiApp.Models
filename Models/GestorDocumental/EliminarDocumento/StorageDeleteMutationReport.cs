@@ -10,6 +10,10 @@ namespace MiApp.Models.Models.GestorDocumental.EliminarDocumento
         public int Disco { get; init; }
         public int PaginasLiberadas { get; init; }
         public long ProduccionRecordId { get; init; }
+        public long? InventarioRecordId { get; init; }
+        public int? ExpedienteId { get; init; }
+        public int? UnidadConservacionId { get; init; }
+        public int? IdTipoUnidadConservacion { get; init; }
         public long SharedDocumentRecordId { get; init; }
         public bool DbCommitSuccess { get; init; }
         public bool ReadyForPhysicalPhase { get; init; }
