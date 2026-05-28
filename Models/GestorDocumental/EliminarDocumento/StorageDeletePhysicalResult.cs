@@ -14,6 +14,7 @@ namespace MiApp.Models.Models.GestorDocumental.EliminarDocumento
         public IReadOnlyList<string> MissingFiles { get; init; } = Array.Empty<string>();
         public IReadOnlyList<string> FailedFiles { get; init; } = Array.Empty<string>();
         public bool CompensationExecuted { get; init; }
+        public bool XmlIndexReconciliationMarked { get; init; }
 
         public static StorageDeletePhysicalResult Ok(
             long idAlmacen,
@@ -37,7 +38,8 @@ namespace MiApp.Models.Models.GestorDocumental.EliminarDocumento
                 DeletedFiles = deletedFiles ?? Array.Empty<string>(),
                 MissingFiles = missing,
                 FailedFiles = Array.Empty<string>(),
-                CompensationExecuted = false
+                CompensationExecuted = false,
+                XmlIndexReconciliationMarked = false
             };
         }
 
@@ -61,7 +63,8 @@ namespace MiApp.Models.Models.GestorDocumental.EliminarDocumento
                 DeletedFiles = deletedFiles ?? Array.Empty<string>(),
                 MissingFiles = missingFiles ?? Array.Empty<string>(),
                 FailedFiles = failedFiles ?? Array.Empty<string>(),
-                CompensationExecuted = compensationExecuted
+                CompensationExecuted = compensationExecuted,
+                XmlIndexReconciliationMarked = false
             };
         }
     }
