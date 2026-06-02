@@ -1,4 +1,5 @@
 using System;
+using MiApp.Models.Models.GestorDocumental.Common.Audit;
 
 namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
 {
@@ -9,7 +10,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public string UserOper { get; init; } = string.Empty;
         public DateTime DateTrans { get; init; }
         public string RutDocu { get; init; } = string.Empty;
-        public string ModuloRegistro { get; init; } = "WORKFLOW";
+        public string ModuloRegistro { get; init; } = AuditModuleCatalog.Workflow;
         public string Gabinete { get; init; } = string.Empty;
         public string Campos { get; init; } = string.Empty;
         public string IpTrans { get; init; } = string.Empty;

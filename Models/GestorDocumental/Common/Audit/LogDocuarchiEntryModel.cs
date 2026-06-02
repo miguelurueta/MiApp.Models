@@ -7,7 +7,7 @@ namespace MiApp.Models.Models.GestorDocumental.Common.Audit
         public string UserOper { get; init; } = string.Empty;
         public DateTime DateTrans { get; init; }
         public string RutDocu { get; init; } = string.Empty;
-        public string ModuloRegistro { get; init; } = "DOCUARCHI";
+        public string ModuloRegistro { get; init; } = AuditModuleCatalog.Docuarchi;
         public string Gabinete { get; init; } = string.Empty;
         public string Campos { get; init; } = string.Empty;
         public string IpTrans { get; init; } = string.Empty;
