@@ -8,6 +8,7 @@ namespace MiApp.Models.Models.GestorDocumental.EliminarDocumento
         public int Carpeta { get; init; }
         public int Paginas { get; init; }
         public int TipoDocumentoEstado { get; init; }
+        public string? TipoDocumento { get; init; }
         public string? UsuarioPropietario { get; init; }
         public int IdTareaWorkflow { get; init; }
         public int IdRutaWorkflow { get; init; }
@@ -23,5 +24,8 @@ namespace MiApp.Models.Models.GestorDocumental.EliminarDocumento
         public long ProduccionRecordId { get; init; }
         public bool HasRadicadoRelacion { get; init; }
         public string? RadicadoRelacionado { get; init; }
+        public WorkflowDeleteRelationState WorkflowRelationState { get; init; } =
+            WorkflowDeleteRelationState.NoTask();
+        public WorkflowDeleteReplacementUpdate? WorkflowReplacementUpdate { get; init; }
     }
 }

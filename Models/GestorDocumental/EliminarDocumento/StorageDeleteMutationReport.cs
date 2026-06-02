@@ -16,6 +16,7 @@ namespace MiApp.Models.Models.GestorDocumental.EliminarDocumento
         public int? UnidadConservacionId { get; init; }
         public int? IdTipoUnidadConservacion { get; init; }
         public long SharedDocumentRecordId { get; init; }
+        public long? WorkflowReplacementDocumentId { get; init; }
         public bool DbCommitSuccess { get; init; }
         public bool ReadyForPhysicalPhase { get; init; }
         public Dictionary<string, int> RowsAffected { get; init; } = new();
