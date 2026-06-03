@@ -17,5 +17,6 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental
         public bool DiskUsageUpdated { get; init; }
         public bool WorkflowLogInserted { get; init; }
         public ExpedienteUnidadLegacyResult? ExpedienteUnidadResult { get; init; }
+        public StorageAnexoRespuestaMutationReport? AnexoRespuestaMutationReport { get; init; }
     }
 }
