@@ -15,5 +15,6 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Temporar
             ".bmp"
         ];
         public int TtlMinutes { get; init; } = 1440;
+        public int CleanupIntervalMinutes { get; init; } = 60;
     }
 }
