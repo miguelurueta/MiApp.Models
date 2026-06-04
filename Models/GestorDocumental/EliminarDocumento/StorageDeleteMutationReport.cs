@@ -17,6 +17,11 @@ namespace MiApp.Models.Models.GestorDocumental.EliminarDocumento
         public int? IdTipoUnidadConservacion { get; init; }
         public long SharedDocumentRecordId { get; init; }
         public long? WorkflowReplacementDocumentId { get; init; }
+        public int ResponseAttachmentRowsFound { get; init; }
+        public int ResponseAttachmentRowsDeleted { get; init; }
+        public bool ResponseAttachmentCleanupExecuted { get; init; }
+        public bool ResponseAttachmentCleanupFailed { get; init; }
+        public bool RollbackExecuted { get; init; }
         public bool DbCommitSuccess { get; init; }
         public bool ReadyForPhysicalPhase { get; init; }
         public Dictionary<string, int> RowsAffected { get; init; } = new();
