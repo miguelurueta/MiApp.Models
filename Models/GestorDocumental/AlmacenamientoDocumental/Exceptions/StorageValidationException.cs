@@ -1,3 +1,4 @@
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
 using System.Collections.Generic;
 
 namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Exceptions
