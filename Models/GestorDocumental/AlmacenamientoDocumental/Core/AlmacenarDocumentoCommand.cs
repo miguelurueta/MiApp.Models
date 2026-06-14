@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Enums;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 
 namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core
 {
@@ -18,6 +19,14 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core
         public WorkflowStorageDto? Workflow { get; init; }
         public AnexoRespuestaStorageDto? AnexoRespuesta { get; init; }
         public CabinetIndexSeedEnvelope? CabinetIndexSeed { get; init; }
+        public IReadOnlyList<StorageDocumentInputModel> StorageDocumentos { get; init; } = new List<StorageDocumentInputModel>();
+        public IReadOnlyList<StorageIndexFieldInputModel> StorageCamposIndexacion { get; init; } = new List<StorageIndexFieldInputModel>();
+        public StorageInventoryInputModel? StorageInventario { get; init; }
+        public StorageTrdInputModel? StorageTrd { get; init; }
+        public StorageExpedienteInputModel? StorageExpediente { get; init; }
+        public StorageWorkflowInputModel? StorageWorkflow { get; init; }
+        public StorageAnexoRespuestaInputModel? StorageAnexoRespuesta { get; init; }
+        public StorageCabinetIndexSeedModel? StorageCabinetIndexSeed { get; init; }
         public string? FullText { get; init; }
         public int NumeroPaginasDeclaradas { get; init; }
         public TipoAlmacenamientoEnum TipoAlmacenamiento { get; init; } = TipoAlmacenamientoEnum.Manual;
