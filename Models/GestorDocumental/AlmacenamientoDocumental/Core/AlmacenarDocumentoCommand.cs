@@ -11,7 +11,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core
         public required string RutaTemporalId { get; init; }
         public required string NombreDocumento { get; init; }
         public required string RequestId { get; init; }
-        public required IReadOnlyList<DocumentoEntradaDto> Documentos { get; init; }
+        public IReadOnlyList<DocumentoEntradaDto> Documentos { get; init; } = new List<DocumentoEntradaDto>();
         public IReadOnlyList<CampoIndexacionDto> CamposIndexacion { get; init; } = new List<CampoIndexacionDto>();
         public InventarioDocumentalDto? Inventario { get; init; }
         public TrdStorageDto? Trd { get; init; }
