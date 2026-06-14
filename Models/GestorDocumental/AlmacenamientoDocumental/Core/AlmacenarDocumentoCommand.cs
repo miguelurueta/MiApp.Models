@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Enums;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 
 namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core
 {
@@ -10,14 +10,14 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core
         public required string RutaTemporalId { get; init; }
         public required string NombreDocumento { get; init; }
         public required string RequestId { get; init; }
-        public required IReadOnlyList<DocumentoEntradaDto> Documentos { get; init; }
-        public IReadOnlyList<CampoIndexacionDto> CamposIndexacion { get; init; } = new List<CampoIndexacionDto>();
-        public InventarioDocumentalDto? Inventario { get; init; }
-        public TrdStorageDto? Trd { get; init; }
-        public ExpedienteStorageDto? Expediente { get; init; }
-        public WorkflowStorageDto? Workflow { get; init; }
-        public AnexoRespuestaStorageDto? AnexoRespuesta { get; init; }
-        public CabinetIndexSeedEnvelope? CabinetIndexSeed { get; init; }
+        public required IReadOnlyList<StorageDocumentInputModel> Documentos { get; init; }
+        public IReadOnlyList<StorageIndexFieldInputModel> CamposIndexacion { get; init; } = new List<StorageIndexFieldInputModel>();
+        public StorageInventoryInputModel? Inventario { get; init; }
+        public StorageTrdInputModel? Trd { get; init; }
+        public StorageExpedienteInputModel? Expediente { get; init; }
+        public StorageWorkflowInputModel? Workflow { get; init; }
+        public StorageAnexoRespuestaInputModel? AnexoRespuesta { get; init; }
+        public StorageCabinetIndexSeedModel? CabinetIndexSeed { get; init; }
         public string? FullText { get; init; }
         public int NumeroPaginasDeclaradas { get; init; }
         public TipoAlmacenamientoEnum TipoAlmacenamiento { get; init; } = TipoAlmacenamientoEnum.Manual;
