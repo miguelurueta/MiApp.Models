@@ -19,7 +19,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core
         public WorkflowStorageDto? Workflow { get; init; }
         public AnexoRespuestaStorageDto? AnexoRespuesta { get; init; }
         public CabinetIndexSeedEnvelope? CabinetIndexSeed { get; init; }
-        public required IReadOnlyList<StorageDocumentInputModel> StorageDocumentos { get; init; }
+        public IReadOnlyList<StorageDocumentInputModel> StorageDocumentos { get; init; } = new List<StorageDocumentInputModel>();
         public IReadOnlyList<StorageIndexFieldInputModel> StorageCamposIndexacion { get; init; } = new List<StorageIndexFieldInputModel>();
         public StorageInventoryInputModel? StorageInventario { get; init; }
         public StorageTrdInputModel? StorageTrd { get; init; }
