@@ -5,6 +5,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.CabinetI
     public sealed class CabinetIndexProviderExecutionContext
     {
         public required string RequestId { get; init; }
+        public string? DefaultDbAlias { get; init; }
         public required CabinetIndexCommonContext CommonContext { get; init; }
         public JsonElement? SpecializedPayload { get; init; }
         public StorageCabinetIndexProviderPolicy? Policy { get; init; }
