@@ -12,20 +12,34 @@ public sealed class RaEmailProveedor
 
     [Required]
     [MaxLength(50)]
-    [Column("codigo_proveedor")]
-    public string CodigoProveedor { get; set; } = string.Empty;
+    [Column("codigo")]
+    public string Codigo { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(120)]
-    [Column("nombre_proveedor")]
-    public string NombreProveedor { get; set; } = string.Empty;
+    [MaxLength(150)]
+    [Column("descripcion_proveedor")]
+    public string DescripcionProveedor { get; set; } = string.Empty;
 
-    [Column("activo")]
-    public bool Activo { get; set; }
+    [MaxLength(500)]
+    [Column("detalle_proveedor")]
+    public string? DetalleProveedor { get; set; }
 
-    [Column("created_at_utc")]
-    public DateTime? CreatedAtUtc { get; set; }
+    [Column("permite_certificado")]
+    public int PermiteCertificado { get; set; }
 
-    [Column("updated_at_utc")]
-    public DateTime? UpdatedAtUtc { get; set; }
+    [Column("estado")]
+    public int Estado { get; set; }
+
+    [Column("orden")]
+    public int? Orden { get; set; }
+
+    [Column("created_at")]
+    public DateTime CreatedAt { get; set; }
+
+    [Column("updated_at")]
+    public DateTime? UpdatedAt { get; set; }
+
+    [MaxLength(50)]
+    [Column("created_by")]
+    public string? CreatedBy { get; set; }
 }

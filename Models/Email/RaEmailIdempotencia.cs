@@ -8,10 +8,13 @@ public sealed class RaEmailIdempotencia
 {
     [Key]
     [Column("id_email_idempotencia")]
-    public long IdEmailIdempotencia { get; set; }
+    public int IdEmailIdempotencia { get; set; }
+
+    [Column("id_email_outbox")]
+    public int? IdEmailOutbox { get; set; }
 
     [Required]
-    [MaxLength(120)]
+    [MaxLength(180)]
     [Column("idempotency_key")]
     public string IdempotencyKey { get; set; } = string.Empty;
 
@@ -21,33 +24,40 @@ public sealed class RaEmailIdempotencia
     public string MessageId { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(80)]
+    [MaxLength(120)]
     [Column("correlation_id")]
     public string CorrelationId { get; set; } = string.Empty;
 
-    [Required]
     [MaxLength(80)]
     [Column("codigo_proceso")]
-    public string CodigoProceso { get; set; } = string.Empty;
+    public string? CodigoProceso { get; set; }
 
-    [Required]
-    [MaxLength(80)]
+    [MaxLength(100)]
     [Column("entidad_negocio")]
-    public string EntidadNegocio { get; set; } = string.Empty;
+    public string? EntidadNegocio { get; set; }
 
-    [Required]
-    [MaxLength(80)]
+    [MaxLength(100)]
     [Column("id_entidad_negocio")]
-    public string IdEntidadNegocio { get; set; } = string.Empty;
+    public string? IdEntidadNegocio { get; set; }
 
     [MaxLength(80)]
     [Column("numero_radicado")]
     public string? NumeroRadicado { get; set; }
 
-    [MaxLength(160)]
+    [MaxLength(150)]
     [Column("referencia_funcional")]
     public string? ReferenciaFuncional { get; set; }
 
-    [Column("created_at_utc")]
-    public DateTime? CreatedAtUtc { get; set; }
+    [Column("estado")]
+    public int Estado { get; set; }
+
+    [Column("created_at")]
+    public DateTime CreatedAt { get; set; }
+
+    [Column("updated_at")]
+    public DateTime? UpdatedAt { get; set; }
+
+    [MaxLength(50)]
+    [Column("created_by")]
+    public string? CreatedBy { get; set; }
 }
