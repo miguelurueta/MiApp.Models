@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace MiApp.Models.Models.GestionCorrespondencia
+namespace MiApp.Models.Models.GestionCorrespondencia.Core
 {
     [Table("ra_anexos_respuesta")]
     public sealed class RaAnexoRespuesta

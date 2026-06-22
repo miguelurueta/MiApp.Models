@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace MiApp.Models.Models.GestionCorrespondencia
+namespace MiApp.Models.Models.GestionCorrespondencia.Core
 {
     [Table("ra_respuesta_radicado")]
     public class RaRespuestaRadicado
