@@ -1,8 +1,15 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MiApp.Models.Models.GestionCorrespondencia
 {
+    [Obsolete("Use MiApp.Models.Models.GestionCorrespondencia.Core.RaRespuestaRadicado.")]
+    public class RaRespuestaRadicado : Core.RaRespuestaRadicado
+    {
+    }
+
+    [Obsolete("Use MiApp.Models.Models.GestionCorrespondencia.Core.RaAnexoRespuesta.")]
     [Table("ra_anexos_respuesta")]
     public sealed class RaAnexoRespuesta
     {
