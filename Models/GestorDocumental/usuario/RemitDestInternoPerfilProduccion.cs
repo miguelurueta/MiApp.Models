@@ -268,6 +268,15 @@ namespace MiApp.Models.Models.GestorDocumental.usuario
 
         [Required]
         public int UTILGCOROptionHCarchivaTramite { get; set; }
+
+        [Required]
+        public int UTIL_GCOR_CTX_HIST_INDEX_ESTADO { get; set; }
+
+        [Required]
+        public int UTIL_GCOR_CTX_HIST_INDEX_REINDEXAR { get; set; }
+
+        [Required]
+        public int UTIL_GCOR_CTX_HIST_INDEX_OPERAR { get; set; }
     }
 
 
