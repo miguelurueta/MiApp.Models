@@ -77,7 +77,9 @@ namespace MiApp.Models.Models.GestionCorrespondencia.AgentContext.ContextoHistor
         public long id { get; set; }
         public long document_context_id { get; set; }
         public string stable_source_id { get; set; } = string.Empty;
+        public string stable_source_hash { get; set; } = string.Empty;
         public string fragment_id { get; set; } = string.Empty;
+        public string fragment_hash { get; set; } = string.Empty;
         public int? page_number { get; set; }
         public int sequence { get; set; }
         public string fragment_text { get; set; } = string.Empty;
