@@ -13,6 +13,8 @@ namespace MiApp.Models.Models.GestionCorrespondencia.AgentContext.ContextoHistor
         public int MaxExtractedChars { get; set; } = 120_000;
         public int FragmentMaxChars { get; set; } = 2_000;
         public int MaxFragments { get; set; } = 80;
+        public bool IncludeOcr { get; set; }
+        public string? OcrProvider { get; set; }
         public bool DryRun { get; set; }
         public bool Force { get; set; }
         public string? Reason { get; set; }
@@ -34,6 +36,10 @@ namespace MiApp.Models.Models.GestionCorrespondencia.AgentContext.ContextoHistor
         public int UnsupportedCount { get; set; }
         public int FailedCount { get; set; }
         public int SkippedCount { get; set; }
+        public int OcrProcessedCount { get; set; }
+        public int OcrReadyCount { get; set; }
+        public int OcrPendingCount { get; set; }
+        public int OcrFailedCount { get; set; }
         public long DurationMs { get; set; }
         public string MetaStatus { get; set; } = "pending";
         public List<RespuestaHistoricalDocumentExtractionItemResult> Items { get; set; } = [];
@@ -51,6 +57,9 @@ namespace MiApp.Models.Models.GestionCorrespondencia.AgentContext.ContextoHistor
         public string? ErrorCode { get; set; }
         public int FragmentCount { get; set; }
         public int ExtractedChars { get; set; }
+        public bool OcrAttempted { get; set; }
+        public string? OcrProvider { get; set; }
+        public decimal? OcrMeanConfidence { get; set; }
         public long DurationMs { get; set; }
     }
 
