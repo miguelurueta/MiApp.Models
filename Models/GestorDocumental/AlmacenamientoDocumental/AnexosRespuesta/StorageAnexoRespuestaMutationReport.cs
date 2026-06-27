@@ -3,6 +3,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRe
     public sealed class StorageAnexoRespuestaMutationReport
     {
         public string RequestId { get; init; } = string.Empty;
+        public long? IdAnexoRespuesta { get; init; }
         public long IdRespuestaRadicado { get; init; }
         public long IdAlmacen { get; init; }
         public string NombreGabinete { get; init; } = string.Empty;
