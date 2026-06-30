@@ -77,10 +77,29 @@ namespace MiApp.Models.Models.DocumentProcessing.Ocr
         public long OcrJobId { get; set; }
         public string ArtifactType { get; set; } = string.Empty;
         public string ArtifactPath { get; set; } = string.Empty;
+        public string? StorageProvider { get; set; }
+        public string? StorageRootKey { get; set; }
+        public string? RelativePath { get; set; }
         public string? ArtifactHash { get; set; }
         public ulong? SizeBytes { get; set; }
         public string? MimeType { get; set; }
         public string RetentionPolicy { get; set; } = "default";
+        public DateTime CreatedAt { get; set; }
+    }
+
+    public sealed class OcrTextChunk
+    {
+        [Key]
+        public long Id { get; set; }
+        public long OcrJobId { get; set; }
+        public long ArtifactId { get; set; }
+        public int ChunkIndex { get; set; }
+        public string ChunkText { get; set; } = string.Empty;
+        public string? ChunkHash { get; set; }
+        public int? CharStart { get; set; }
+        public int? CharEnd { get; set; }
+        public int? TokenCount { get; set; }
+        public int? PageNumber { get; set; }
         public DateTime CreatedAt { get; set; }
     }
 }
