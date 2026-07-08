@@ -7,6 +7,7 @@ namespace MiApp.Models.Models.GestionCorrespondencia.AgentContext.ContextoHistor
         public string OperationId { get; set; } = string.Empty;
         public string RequestId { get; set; } = string.Empty;
         public string DefaultDbAlias { get; set; } = string.Empty;
+        public int UsuarioId { get; set; }
         public List<RespuestaHistoricalDocumentExtractionReference> Documents { get; set; } = [];
         public int BatchSize { get; set; } = 100;
         public long MaxFileBytes { get; set; } = 10 * 1024 * 1024;
