@@ -78,6 +78,7 @@ namespace MiApp.Models.Models.GestionCorrespondencia.AgentContext.ContextoHistor
         public const string Unsupported = "unsupported";
         public const string Pending = "pending";
         public const string PendingOcr = "pending_ocr";
+        public const string LowQuality = "low_quality";
         public const string Skipped = "skipped";
         public const string SkippedDuplicate = "skipped_duplicate";
     }
