@@ -28,7 +28,13 @@ namespace MiApp.Models.Models.GestorDocumental.Common.Audit
             ["GD PRODUCCION"] = Produccion,
             ["-GD PRODUCCION"] = Produccion,
 
-            [Radicacion] = Radicacion
+            [Radicacion] = Radicacion,
+            ["RADICACION SIMPLIFICADA"] = Radicacion,
+            ["RADICACION INTERNA"] = Radicacion,
+            ["RADICACION PUBLICA"] = Radicacion,
+            ["RADICACIÓN SIMPLIFICADA"] = Radicacion,
+            ["RADICACIÓN INTERNA"] = Radicacion,
+            ["RADICACIÓN PUBLICA"] = Radicacion
         };
 
         private static readonly HashSet<string> DeleteSources = new(StringComparer.OrdinalIgnoreCase)
