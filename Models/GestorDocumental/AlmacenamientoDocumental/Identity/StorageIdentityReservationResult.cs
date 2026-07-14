@@ -10,5 +10,8 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Identity
         public int PreviousFolderPages { get; init; }
         public int NewFolderPages { get; init; }
         public long TamDisc { get; init; }
+        public int MaxPaginasPorCarpeta { get; init; }
+        public int MaxNumeroCarpeta { get; init; }
+        public int WarnNumeroCarpetaDesde { get; init; }
     }
 }
