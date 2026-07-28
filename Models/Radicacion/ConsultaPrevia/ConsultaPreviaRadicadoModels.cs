@@ -34,4 +34,63 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
         public string Origen { get; set; } = "plantilla";
         public int? LongitudMaxima { get; set; }
     }
+
+    public sealed class ConsultaPreviaRadicadoQuery
+    {
+        public long IdPlantilla { get; set; }
+        public string Tipo { get; set; } = string.Empty;
+        public int Page { get; set; } = 1;
+        public int PageSize { get; set; } = 25;
+        public string Search { get; set; } = string.Empty;
+        public ConsultaPreviaRadicadoSortNormalizado Sort { get; set; } = new();
+        public IReadOnlyList<ConsultaPreviaRadicadoFiltroNormalizado> Filtros { get; set; } = [];
+        public IReadOnlyList<ConsultaPreviaRadicadoCampoPermitido> SearchFields { get; set; } = [];
+        public IReadOnlyList<ConsultaPreviaRadicadoCampoPermitido> CamposPermitidos { get; set; } = [];
+    }
+
+    public sealed class ConsultaPreviaRadicadoFiltroNormalizado
+    {
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Columna { get; set; } = string.Empty;
+        public string Operador { get; set; } = "contains";
+        public object? Valor { get; set; }
+        public object? ValorDesde { get; set; }
+        public object? ValorHasta { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoSortNormalizado
+    {
+        public string NombreCanonico { get; set; } = "radicado";
+        public string Columna { get; set; } = "CONSECUTIVO_RADICADO";
+        public string Direction { get; set; } = "DESC";
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoPermitido
+    {
+        public string NombreCampo { get; set; } = string.Empty;
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Columna { get; set; } = string.Empty;
+        public string Etiqueta { get; set; } = string.Empty;
+        public string TipoDato { get; set; } = "text";
+        public int Orden { get; set; }
+        public bool Visible { get; set; }
+        public bool Consultable { get; set; } = true;
+        public bool Sortable { get; set; } = true;
+        public bool Filterable { get; set; } = true;
+        public bool EsFijo { get; set; }
+        public string Origen { get; set; } = "plantilla";
+    }
+
+    public sealed class ConsultaPreviaRadicadoRowModel
+    {
+        public string Id { get; set; } = string.Empty;
+        public Dictionary<string, object?> Values { get; set; } = [];
+        public Dictionary<string, object?> Meta { get; set; } = [];
+    }
+
+    public sealed class ConsultaPreviaRadicadoQueryResult
+    {
+        public IReadOnlyList<ConsultaPreviaRadicadoRowModel> Rows { get; set; } = [];
+        public int Total { get; set; }
+    }
 }
