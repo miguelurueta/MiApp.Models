@@ -127,4 +127,41 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
         public long? IdTarea { get; set; }
         public IReadOnlyList<ConsultaPreviaRadicadoDetalleCampoModel> Campos { get; set; } = [];
     }
+
+    public sealed class ConsultaPreviaRadicadoCopiarDatosCommand
+    {
+        public string RadicadoOrigen { get; set; } = string.Empty;
+        public long IdPlantillaOrigen { get; set; }
+        public long IdPlantillaDestino { get; set; }
+        public string TipoDestino { get; set; } = string.Empty;
+        public string Modo { get; set; } = string.Empty;
+        public IReadOnlyDictionary<string, object?> CamposDestinoActuales { get; set; } =
+            new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoCopiableModel
+    {
+        public string NombreCampoOrigen { get; set; } = string.Empty;
+        public string NombreCampoDestino { get; set; } = string.Empty;
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Etiqueta { get; set; } = string.Empty;
+        public object? Valor { get; set; }
+        public string Estrategia { get; set; } = "copiar";
+        public bool SobrescribeValorExistente { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoNoMapeadoModel
+    {
+        public string NombreCampoOrigen { get; set; } = string.Empty;
+        public string? NombreCanonico { get; set; }
+        public string Etiqueta { get; set; } = string.Empty;
+        public string Motivo { get; set; } = string.Empty;
+    }
+
+    public sealed class ConsultaPreviaRadicadoCopiarDatosResult
+    {
+        public IReadOnlyList<ConsultaPreviaRadicadoCampoCopiableModel> Campos { get; set; } = [];
+        public IReadOnlyList<ConsultaPreviaRadicadoCampoNoMapeadoModel> CamposNoMapeados { get; set; } = [];
+        public bool RequiereConfirmacionSobrescritura { get; set; }
+    }
 }
