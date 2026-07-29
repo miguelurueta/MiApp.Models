@@ -93,4 +93,38 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
         public IReadOnlyList<ConsultaPreviaRadicadoRowModel> Rows { get; set; } = [];
         public int Total { get; set; }
     }
+
+    public sealed class ConsultaPreviaRadicadoDetalleQuery
+    {
+        public string Radicado { get; set; } = string.Empty;
+        public long IdPlantilla { get; set; }
+        public string Tipo { get; set; } = string.Empty;
+        public IReadOnlyList<ConsultaPreviaRadicadoCampoPermitido> CamposPermitidos { get; set; } = [];
+    }
+
+    public sealed class ConsultaPreviaRadicadoDetalleCampoModel
+    {
+        public string NombreCampo { get; set; } = string.Empty;
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Etiqueta { get; set; } = string.Empty;
+        public object? Valor { get; set; }
+        public string TipoDato { get; set; } = "text";
+        public int Orden { get; set; }
+        public bool Visible { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoDetalleResult
+    {
+        public bool Found { get; set; }
+        public string Radicado { get; set; } = string.Empty;
+        public long? IdRadicado { get; set; }
+        public long IdPlantilla { get; set; }
+        public string Tipo { get; set; } = string.Empty;
+        public string NombrePlantilla { get; set; } = string.Empty;
+        public string? CodigoBarras { get; set; }
+        public long? IdExpedienteActual { get; set; }
+        public long? IdEstadoRadicado { get; set; }
+        public long? IdTarea { get; set; }
+        public IReadOnlyList<ConsultaPreviaRadicadoDetalleCampoModel> Campos { get; set; } = [];
+    }
 }
