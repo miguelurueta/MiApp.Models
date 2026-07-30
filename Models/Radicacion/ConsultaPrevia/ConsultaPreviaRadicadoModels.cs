@@ -164,4 +164,59 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
         public IReadOnlyList<ConsultaPreviaRadicadoCampoNoMapeadoModel> CamposNoMapeados { get; set; } = [];
         public bool RequiereConfirmacionSobrescritura { get; set; }
     }
+
+    public sealed class ConsultaPreviaRadicadoRelacionRadicadoModel
+    {
+        public bool Found { get; set; }
+        public long IdRadicado { get; set; }
+        public long IdPlantilla { get; set; }
+        public string Radicado { get; set; } = string.Empty;
+        public long? IdExpediente { get; set; }
+        public string? CodigoExpediente { get; set; }
+        public int TipoRadicadoPlantilla { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoAnexarExpedienteCommand
+    {
+        public string RadicadoOrigen { get; set; } = string.Empty;
+        public string? RadicadoDestino { get; set; }
+        public long? IdRadicacionTemporal { get; set; }
+        public long IdExpediente { get; set; }
+        public string CodigoExpediente { get; set; } = string.Empty;
+        public string Modo { get; set; } = string.Empty;
+        public bool Confirmar { get; set; }
+        public long UsuarioId { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoRelacionCommand
+    {
+        public string RadicadoOrigen { get; set; } = string.Empty;
+        public string? RadicadoDestino { get; set; }
+        public long? IdRadicacionTemporal { get; set; }
+        public string Modo { get; set; } = string.Empty;
+        public string TipoRelacion { get; set; } = string.Empty;
+        public bool Confirmar { get; set; }
+        public long UsuarioId { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoRelacionOperacionModel
+    {
+        public string Operacion { get; set; } = string.Empty;
+        public string Tabla { get; set; } = string.Empty;
+        public string Modo { get; set; } = string.Empty;
+        public string TipoRelacion { get; set; } = string.Empty;
+        public bool Aplicado { get; set; }
+        public bool DuplicadoEvitado { get; set; }
+        public int TotalRelaciones { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoRelacionResult
+    {
+        public bool Aplicado { get; set; }
+        public bool RequiereConfirmacion { get; set; }
+        public bool DuplicadoEvitado { get; set; }
+        public int TotalRelaciones { get; set; }
+        public long? IdExpediente { get; set; }
+        public string? CodigoExpediente { get; set; }
+    }
 }
