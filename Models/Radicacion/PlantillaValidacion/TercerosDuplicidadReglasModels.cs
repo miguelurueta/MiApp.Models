@@ -6,6 +6,7 @@ namespace MiApp.Models.Models.Radicacion.PlantillaValidacion
         public int IdPlantillaValidacion { get; set; }
         public string CodigoRegla { get; set; } = string.Empty;
         public string NombreRegla { get; set; } = string.Empty;
+        public string TipoRegla { get; set; } = string.Empty;
         public string Accion { get; set; } = string.Empty;
         public int Prioridad { get; set; }
         public int Estado { get; set; }
