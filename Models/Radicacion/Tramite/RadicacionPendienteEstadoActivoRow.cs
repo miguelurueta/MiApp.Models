@@ -19,6 +19,7 @@ namespace MiApp.Models.Models.Radicacion.Tramite
         public string? nombre_gabinete { get; set; }
         public long? id_tipo_tramite { get; set; }
         public string? nombre_tramite { get; set; }
+        public int? id_ruta_workflow_configurada { get; set; }
         public int util_estado_pendiente_rad { get; set; }
         public int total_activos { get; set; }
     }
