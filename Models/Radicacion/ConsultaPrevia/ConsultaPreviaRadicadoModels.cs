@@ -146,8 +146,23 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
         public string NombreCanonico { get; set; } = string.Empty;
         public string Etiqueta { get; set; } = string.Empty;
         public object? Valor { get; set; }
+        public ConsultaPreviaRadicadoCampoReferenciaModel? Referencia { get; set; }
         public string Estrategia { get; set; } = "copiar";
         public bool SobrescribeValorExistente { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoReferenciaModel
+    {
+        public string Rol { get; set; } = string.Empty;
+        public string Tipo { get; set; } = string.Empty;
+        public long Id { get; set; }
+        public string NombreCampoIdDestino { get; set; } = string.Empty;
+    }
+
+    public sealed class ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel
+    {
+        public long? IdTerceroExterno { get; set; }
+        public long? IdRemitenteInterno { get; set; }
     }
 
     public sealed class ConsultaPreviaRadicadoCampoNoMapeadoModel
