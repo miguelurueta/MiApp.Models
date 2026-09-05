@@ -62,7 +62,10 @@ public sealed record ResolvedTransitionConnector(
     int Priority,
     ConnectorSource Source,
     bool PermissionEffective,
-    ConnectorRuleSet Rules);
+    ConnectorRuleSet Rules)
+{
+    public int? DestinationWorkflowUserId { get; init; }
+}
 
 public sealed record ConnectorRuleViolation(
     string Code,
