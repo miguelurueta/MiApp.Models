@@ -115,12 +115,7 @@ public sealed record CompleteWorkflowTaskCommand(
 /// A normalized, trusted MySQL endpoint identity. It deliberately excludes credentials.
 /// </summary>
 public sealed record MySqlEndpointIdentity(string Host, uint Port, string ServerProduct)
-{
-    public bool IsSameInstance(MySqlEndpointIdentity other) =>
-        string.Equals(Host, other.Host, StringComparison.OrdinalIgnoreCase)
-        && Port == other.Port
-        && string.Equals(ServerProduct, other.ServerProduct, StringComparison.OrdinalIgnoreCase);
-}
+    : WorkflowDatabaseEndpointIdentity(Host, Port, ServerProduct);
 
 /// <summary>
 /// Trusted effective topology resolved before opening the shared transaction.
@@ -128,10 +123,10 @@ public sealed record MySqlEndpointIdentity(string Host, uint Port, string Server
 public sealed record WorkflowAtomicTopology(
     string WorkflowAlias,
     string WorkflowSchema,
-    MySqlEndpointIdentity WorkflowEndpoint,
+    WorkflowDatabaseEndpointIdentity WorkflowEndpoint,
     string? RadicacionAlias,
     string? RadicacionSchema,
-    MySqlEndpointIdentity? RadicacionEndpoint,
+    WorkflowDatabaseEndpointIdentity? RadicacionEndpoint,
     bool RequiresRadicacionUpdate,
     bool WorkflowTableIsInnoDb,
     bool RadicacionTableIsInnoDb,
