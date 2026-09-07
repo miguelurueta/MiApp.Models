@@ -10,6 +10,7 @@ namespace MiApp.Models.Models.GestorDocumental.Common.Audit
         public const string Workflow = "WORKFLOW";
         public const string Produccion = "PRODUCCION";
         public const string Radicacion = "RADICACION";
+        public const string Consulta = "CONSULTA";
 
         private static readonly Regex WhitespaceRegex = new(@"\s+", RegexOptions.Compiled);
 
@@ -34,7 +35,9 @@ namespace MiApp.Models.Models.GestorDocumental.Common.Audit
             ["RADICACION PUBLICA"] = Radicacion,
             ["RADICACIÓN SIMPLIFICADA"] = Radicacion,
             ["RADICACIÓN INTERNA"] = Radicacion,
-            ["RADICACIÓN PUBLICA"] = Radicacion
+            ["RADICACIÓN PUBLICA"] = Radicacion,
+
+            [Consulta] = Consulta
         };
 
         private static readonly HashSet<string> DeleteSources = new(StringComparer.OrdinalIgnoreCase)
@@ -83,7 +86,8 @@ namespace MiApp.Models.Models.GestorDocumental.Common.Audit
             return string.Equals(candidate, Docuarchi, StringComparison.Ordinal)
                 || string.Equals(candidate, Workflow, StringComparison.Ordinal)
                 || string.Equals(candidate, Produccion, StringComparison.Ordinal)
-                || string.Equals(candidate, Radicacion, StringComparison.Ordinal);
+                || string.Equals(candidate, Radicacion, StringComparison.Ordinal)
+                || string.Equals(candidate, Consulta, StringComparison.Ordinal);
         }
 
         public static bool TryNormalizeDeleteSource(string? value, out string normalized)
