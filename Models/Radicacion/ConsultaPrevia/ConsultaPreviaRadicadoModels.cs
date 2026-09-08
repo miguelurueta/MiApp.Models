@@ -1,0 +1,237 @@
+namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
+{
+    public sealed class ConsultaPreviaRadicadoEstructuraQuery
+    {
+        public long IdPlantilla { get; set; }
+        public string Tipo { get; set; } = string.Empty;
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoMetadata
+    {
+        public long IdPlantilla { get; set; }
+        public string NombreCampo { get; set; } = string.Empty;
+        public string Etiqueta { get; set; } = string.Empty;
+        public string TipoCampo { get; set; } = string.Empty;
+        public string ComportamientoCampo { get; set; } = string.Empty;
+        public int Orden { get; set; }
+        public bool Visible { get; set; }
+        public bool Requerido { get; set; }
+        public int? LongitudMaxima { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoNormalizado
+    {
+        public string NombreCampo { get; set; } = string.Empty;
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Etiqueta { get; set; } = string.Empty;
+        public string TipoDato { get; set; } = "text";
+        public string Operador { get; set; } = "contains";
+        public int Orden { get; set; }
+        public bool Visible { get; set; }
+        public bool Requerido { get; set; }
+        public bool PermiteRango { get; set; }
+        public bool EsFijo { get; set; }
+        public string Origen { get; set; } = "plantilla";
+        public int? LongitudMaxima { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoQuery
+    {
+        public long IdPlantilla { get; set; }
+        public string Tipo { get; set; } = string.Empty;
+        public int Page { get; set; } = 1;
+        public int PageSize { get; set; } = 25;
+        public string Search { get; set; } = string.Empty;
+        public ConsultaPreviaRadicadoSortNormalizado Sort { get; set; } = new();
+        public IReadOnlyList<ConsultaPreviaRadicadoFiltroNormalizado> Filtros { get; set; } = [];
+        public IReadOnlyList<ConsultaPreviaRadicadoCampoPermitido> SearchFields { get; set; } = [];
+        public IReadOnlyList<ConsultaPreviaRadicadoCampoPermitido> CamposPermitidos { get; set; } = [];
+    }
+
+    public sealed class ConsultaPreviaRadicadoFiltroNormalizado
+    {
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Columna { get; set; } = string.Empty;
+        public string Operador { get; set; } = "contains";
+        public object? Valor { get; set; }
+        public object? ValorDesde { get; set; }
+        public object? ValorHasta { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoSortNormalizado
+    {
+        public string NombreCanonico { get; set; } = "radicado";
+        public string Columna { get; set; } = "CONSECUTIVO_RADICADO";
+        public string Direction { get; set; } = "DESC";
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoPermitido
+    {
+        public string NombreCampo { get; set; } = string.Empty;
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Columna { get; set; } = string.Empty;
+        public string Etiqueta { get; set; } = string.Empty;
+        public string TipoDato { get; set; } = "text";
+        public int Orden { get; set; }
+        public bool Visible { get; set; }
+        public bool Consultable { get; set; } = true;
+        public bool Sortable { get; set; } = true;
+        public bool Filterable { get; set; } = true;
+        public bool EsFijo { get; set; }
+        public string Origen { get; set; } = "plantilla";
+    }
+
+    public sealed class ConsultaPreviaRadicadoRowModel
+    {
+        public string Id { get; set; } = string.Empty;
+        public Dictionary<string, object?> Values { get; set; } = [];
+        public Dictionary<string, object?> Meta { get; set; } = [];
+    }
+
+    public sealed class ConsultaPreviaRadicadoQueryResult
+    {
+        public IReadOnlyList<ConsultaPreviaRadicadoRowModel> Rows { get; set; } = [];
+        public int Total { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoDetalleQuery
+    {
+        public string Radicado { get; set; } = string.Empty;
+        public long IdPlantilla { get; set; }
+        public string Tipo { get; set; } = string.Empty;
+        public IReadOnlyList<ConsultaPreviaRadicadoCampoPermitido> CamposPermitidos { get; set; } = [];
+    }
+
+    public sealed class ConsultaPreviaRadicadoDetalleCampoModel
+    {
+        public string NombreCampo { get; set; } = string.Empty;
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Etiqueta { get; set; } = string.Empty;
+        public object? Valor { get; set; }
+        public string TipoDato { get; set; } = "text";
+        public int Orden { get; set; }
+        public bool Visible { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoDetalleResult
+    {
+        public bool Found { get; set; }
+        public string Radicado { get; set; } = string.Empty;
+        public long? IdRadicado { get; set; }
+        public long IdPlantilla { get; set; }
+        public string Tipo { get; set; } = string.Empty;
+        public string NombrePlantilla { get; set; } = string.Empty;
+        public string? CodigoBarras { get; set; }
+        public long? IdExpedienteActual { get; set; }
+        public long? IdEstadoRadicado { get; set; }
+        public long? IdTarea { get; set; }
+        public IReadOnlyList<ConsultaPreviaRadicadoDetalleCampoModel> Campos { get; set; } = [];
+    }
+
+    public sealed class ConsultaPreviaRadicadoCopiarDatosCommand
+    {
+        public string RadicadoOrigen { get; set; } = string.Empty;
+        public long IdPlantillaOrigen { get; set; }
+        public long IdPlantillaDestino { get; set; }
+        public string TipoDestino { get; set; } = string.Empty;
+        public string Modo { get; set; } = string.Empty;
+        public IReadOnlyDictionary<string, object?> CamposDestinoActuales { get; set; } =
+            new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoCopiableModel
+    {
+        public string NombreCampoOrigen { get; set; } = string.Empty;
+        public string NombreCampoDestino { get; set; } = string.Empty;
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Etiqueta { get; set; } = string.Empty;
+        public object? Valor { get; set; }
+        public ConsultaPreviaRadicadoCampoReferenciaModel? Referencia { get; set; }
+        public string Estrategia { get; set; } = "copiar";
+        public bool SobrescribeValorExistente { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoReferenciaModel
+    {
+        public string Rol { get; set; } = string.Empty;
+        public string Tipo { get; set; } = string.Empty;
+        public long Id { get; set; }
+        public string NombreCampoIdDestino { get; set; } = string.Empty;
+    }
+
+    public sealed class ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel
+    {
+        public long? IdTerceroExterno { get; set; }
+        public long? IdRemitenteInterno { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoNoMapeadoModel
+    {
+        public string NombreCampoOrigen { get; set; } = string.Empty;
+        public string? NombreCanonico { get; set; }
+        public string Etiqueta { get; set; } = string.Empty;
+        public string Motivo { get; set; } = string.Empty;
+    }
+
+    public sealed class ConsultaPreviaRadicadoCopiarDatosResult
+    {
+        public IReadOnlyList<ConsultaPreviaRadicadoCampoCopiableModel> Campos { get; set; } = [];
+        public IReadOnlyList<ConsultaPreviaRadicadoCampoNoMapeadoModel> CamposNoMapeados { get; set; } = [];
+        public bool RequiereConfirmacionSobrescritura { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoRelacionRadicadoModel
+    {
+        public bool Found { get; set; }
+        public long IdRadicado { get; set; }
+        public long IdPlantilla { get; set; }
+        public string Radicado { get; set; } = string.Empty;
+        public long? IdExpediente { get; set; }
+        public string? CodigoExpediente { get; set; }
+        public int TipoRadicadoPlantilla { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoAnexarExpedienteCommand
+    {
+        public string RadicadoOrigen { get; set; } = string.Empty;
+        public string? RadicadoDestino { get; set; }
+        public long? IdRadicacionTemporal { get; set; }
+        public long IdExpediente { get; set; }
+        public string CodigoExpediente { get; set; } = string.Empty;
+        public string Modo { get; set; } = string.Empty;
+        public bool Confirmar { get; set; }
+        public long UsuarioId { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoRelacionCommand
+    {
+        public string RadicadoOrigen { get; set; } = string.Empty;
+        public string? RadicadoDestino { get; set; }
+        public long? IdRadicacionTemporal { get; set; }
+        public string Modo { get; set; } = string.Empty;
+        public string TipoRelacion { get; set; } = string.Empty;
+        public bool Confirmar { get; set; }
+        public long UsuarioId { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoRelacionOperacionModel
+    {
+        public string Operacion { get; set; } = string.Empty;
+        public string Tabla { get; set; } = string.Empty;
+        public string Modo { get; set; } = string.Empty;
+        public string TipoRelacion { get; set; } = string.Empty;
+        public bool Aplicado { get; set; }
+        public bool DuplicadoEvitado { get; set; }
+        public int TotalRelaciones { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoRelacionResult
+    {
+        public bool Aplicado { get; set; }
+        public bool RequiereConfirmacion { get; set; }
+        public bool DuplicadoEvitado { get; set; }
+        public int TotalRelaciones { get; set; }
+        public long? IdExpediente { get; set; }
+        public string? CodigoExpediente { get; set; }
+    }
+}
