@@ -30,10 +30,14 @@ namespace MiApp.Models.Models.GestorDocumental.ContextoDocumental
 
     public static class ContextoDocumentalPolicyCatalog
     {
+        public const string DocumentRelationField = "ENLASE";
         public const string ConsultaSourceModule = "CONSULTA";
         public const string ConsultaImplementationCode = "consulta";
         public const string ConsultaModuleName = "consulta";
         public const string DocumentsOnlyScope = "documentsOnly";
+
+        public static bool IsDocumentRelationField(string? value) =>
+            string.Equals(value?.Trim(), DocumentRelationField, StringComparison.OrdinalIgnoreCase);
 
         private static readonly HashSet<string> AllowedRadicadoFields =
             new(StringComparer.OrdinalIgnoreCase)
