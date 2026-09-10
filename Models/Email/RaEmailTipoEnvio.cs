@@ -12,17 +12,31 @@ public sealed class RaEmailTipoEnvio
 
     [Required]
     [MaxLength(50)]
-    [Column("codigo_tipo_envio")]
-    public string CodigoTipoEnvio { get; set; } = string.Empty;
+    [Column("codigo")]
+    public string Codigo { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(120)]
-    [Column("nombre_tipo_envio")]
-    public string NombreTipoEnvio { get; set; } = string.Empty;
+    [MaxLength(150)]
+    [Column("descripcion_tipo_envio")]
+    public string DescripcionTipoEnvio { get; set; } = string.Empty;
 
-    [Column("requiere_certificado")]
-    public bool RequiereCertificado { get; set; }
+    [MaxLength(500)]
+    [Column("detalle_tipo_envio")]
+    public string? DetalleTipoEnvio { get; set; }
 
-    [Column("activo")]
-    public bool Activo { get; set; }
+    [Column("estado")]
+    public int Estado { get; set; }
+
+    [Column("orden")]
+    public int? Orden { get; set; }
+
+    [Column("created_at")]
+    public DateTime CreatedAt { get; set; }
+
+    [Column("updated_at")]
+    public DateTime? UpdatedAt { get; set; }
+
+    [MaxLength(50)]
+    [Column("created_by")]
+    public string? CreatedBy { get; set; }
 }

@@ -38,5 +38,18 @@ namespace MiApp.Models.Models.GestorDocumental.ContextoDocumental
 
         public static bool IsDocumentRelationField(string? value) =>
             string.Equals(value?.Trim(), DocumentRelationField, StringComparison.OrdinalIgnoreCase);
+
+        private static readonly HashSet<string> AllowedRadicadoFields =
+            new(StringComparer.OrdinalIgnoreCase)
+            {
+                "RADICADO",
+                "ENLASE",
+                // Nombres heredados verificados en instalaciones reales.
+                "NUMERORADICA",
+                "RECIBOCAJA"
+            };
+
+        public static bool IsAllowedRadicadoField(string? value) =>
+            !string.IsNullOrWhiteSpace(value) && AllowedRadicadoFields.Contains(value.Trim());
     }
 }
