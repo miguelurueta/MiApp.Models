@@ -13,6 +13,7 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
         public string Etiqueta { get; set; } = string.Empty;
         public string TipoCampo { get; set; } = string.Empty;
         public string ComportamientoCampo { get; set; } = string.Empty;
+        public int? CampoSistema { get; set; }
         public int Orden { get; set; }
         public bool Visible { get; set; }
         public bool Requerido { get; set; }
@@ -33,6 +34,8 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
         public bool EsFijo { get; set; }
         public string Origen { get; set; } = "plantilla";
         public int? LongitudMaxima { get; set; }
+        public int? CampoSistema { get; set; }
+        public string ComportamientoCampo { get; set; } = string.Empty;
     }
 
     public sealed class ConsultaPreviaRadicadoQuery
@@ -92,6 +95,26 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
     {
         public IReadOnlyList<ConsultaPreviaRadicadoRowModel> Rows { get; set; } = [];
         public int Total { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoAutocompleteQuery
+    {
+        public long IdPlantilla { get; set; }
+        public string Tipo { get; set; } = string.Empty;
+        public string Texto { get; set; } = string.Empty;
+        public int Limite { get; set; }
+        public ConsultaPreviaRadicadoCampoPermitido Campo { get; set; } = new();
+    }
+
+    public sealed class ConsultaPreviaRadicadoAutocompleteResult
+    {
+        public IReadOnlyList<string> Values { get; set; } = [];
+        public bool HasMore { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoAutocompleteRow
+    {
+        public object? Value { get; set; }
     }
 
     public sealed class ConsultaPreviaRadicadoDetalleQuery
