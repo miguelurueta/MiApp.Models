@@ -5,7 +5,8 @@ namespace MiApp.Models.Models.Workflow.Terminar;
 /// </summary>
 public enum WorkflowTransitionOperation
 {
-    Normal = 1
+    Normal = 1,
+    Final = 2
 }
 
 /// <summary>
@@ -152,7 +153,47 @@ public sealed record CompleteWorkflowTaskResult(
     long? SuccessorTaskId,
     bool RadicacionUpdated,
     WorkflowTransitionConsistencyMode ConsistencyMode,
-    long? AuditLogId);
+    long? AuditLogId)
+{
+    /// <summary>
+    /// Identifies the state row created by the transition. For existing Normal
+    /// transitions it defaults to the historical SuccessorTaskId value.
+    /// </summary>
+    public long? CreatedStateId { get; init; } = SuccessorTaskId;
+
+    /// <summary>
+    /// Explicit transition outcome. Existing callers remain Normal by default.
+    /// </summary>
+    public WorkflowTransitionOperation Operation { get; init; } = WorkflowTransitionOperation.Normal;
+
+    /// <summary>
+    /// Creates a terminal result without representing the final state as a
+    /// successor task.
+    /// </summary>
+    public static CompleteWorkflowTaskResult Final(
+        long closedTaskId,
+        long finalStateId,
+        bool radicacionUpdated,
+        WorkflowTransitionConsistencyMode consistencyMode,
+        long? auditLogId)
+    {
+        if (finalStateId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(finalStateId));
+        }
+
+        return new CompleteWorkflowTaskResult(
+            closedTaskId,
+            SuccessorTaskId: null,
+            radicacionUpdated,
+            consistencyMode,
+            auditLogId)
+        {
+            CreatedStateId = finalStateId,
+            Operation = WorkflowTransitionOperation.Final
+        };
+    }
+}
 
 /// <summary>
 /// Durable idempotency state read under the shared transaction lock.

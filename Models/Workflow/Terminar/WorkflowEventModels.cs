@@ -62,9 +62,7 @@ public sealed record WorkflowEventCatalogEntry(
     public bool IsApprovedExecutable =>
         ApprovalState == WorkflowEventApprovalState.Approved
         && FeatureFlagEnabled
-        && !IsPlugin
-        && Phase is not WorkflowEventPhase.BeforeFinalization
-            and not WorkflowEventPhase.AfterFinalization;
+        && !IsPlugin;
 
     public bool Allows(WorkflowEventCapability capability) =>
         IsApprovedExecutable && Capabilities.Contains(capability);
@@ -80,7 +78,14 @@ public sealed record WorkflowEventContext(
     string? RadicacionAlias,
     WorkflowIdempotencyKey IdempotencyKey,
     string RequestId,
-    int ContractVersion);
+    int ContractVersion)
+{
+    /// <summary>
+    /// Identifies the state created by the transition while SuccessorTaskId is
+    /// retained for compatibility with existing Normal event consumers.
+    /// </summary>
+    public long? CreatedStateId { get; init; } = SuccessorTaskId;
+}
 
 public sealed record BeforeTransitionResult(
     bool Allowed,
