@@ -49,7 +49,10 @@ public sealed record ConnectorRuleSet(
     bool? ValidatesBalancing,
     bool? CopiesCompleteStructure,
     IReadOnlySet<string> IndeterminateRules,
-    IReadOnlyDictionary<string, string> Traceability);
+    IReadOnlyDictionary<string, string> Traceability)
+{
+    public bool EmailNotificationEnabled { get; init; }
+}
 
 public sealed record ResolvedTransitionConnector(
     long Id,
