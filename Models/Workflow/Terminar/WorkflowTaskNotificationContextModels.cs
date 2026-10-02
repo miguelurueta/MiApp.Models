@@ -47,6 +47,8 @@ public sealed record WorkflowTaskNotificationProjection(
     int? WorkflowGroupId,
     bool EmailEnabled)
 {
+    public string? DestinationName { get; init; }
+
     public bool HasConsistentDestination => DestinationType switch
     {
         WorkflowTaskNotificationDestinationType.Individual =>
