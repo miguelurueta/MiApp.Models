@@ -31,7 +31,7 @@ public enum WorkflowTaskNotificationStatus
 public sealed record WorkflowTaskNotificationResult(
     WorkflowTaskNotificationStatus Status,
     string? WarningCode = null,
-    int? EmailOutboxId = null,
+    long? EmailOutboxId = null,
     string? MessageId = null,
     string? CorrelationId = null,
     string? Provider = null,
