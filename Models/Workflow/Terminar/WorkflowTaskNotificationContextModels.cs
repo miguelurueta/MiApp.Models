@@ -72,3 +72,8 @@ public sealed record WorkflowTaskNotificationProjectionResult(
     public bool IsReady => Status == WorkflowTaskNotificationProjectionStatus.Ready
         && Projection is { HasConsistentDestination: true };
 }
+
+public sealed record WorkflowTaskNotificationRecipient(
+    int WorkflowUserId,
+    string Email,
+    string? DisplayName);
