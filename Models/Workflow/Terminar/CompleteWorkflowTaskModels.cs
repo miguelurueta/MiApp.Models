@@ -101,6 +101,12 @@ public sealed record CompleteWorkflowTaskCommand(
     WorkflowIdempotencyKey IdempotencyKey,
     WorkflowPayloadHash PayloadHash)
 {
+    /// <summary>
+    /// Authenticated company context supplied by the API from claim <c>emp</c>.
+    /// It is intentionally absent from the HTTP request DTO.
+    /// </summary>
+    public int CompanyId { get; init; }
+
     public bool HasManualSelection => ConnectorId.HasValue
         && string.IsNullOrWhiteSpace(PolicyVersion)
         && string.IsNullOrWhiteSpace(ManagedDestinationPreviewToken);
