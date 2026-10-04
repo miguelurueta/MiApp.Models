@@ -17,6 +17,32 @@ public enum WorkflowTransitionConsistencyMode
     AtomicRequired = 1
 }
 
+public enum WorkflowTaskNotificationStatus
+{
+    NotRequested = 0,
+    Accepted = 1,
+    Warning = 2
+}
+
+/// <summary>
+/// Non-transactional outcome of requesting the task notification after the
+/// Workflow transition was committed.
+/// </summary>
+public sealed record WorkflowTaskNotificationResult(
+    WorkflowTaskNotificationStatus Status,
+    string? WarningCode = null,
+    long? EmailOutboxId = null,
+    string? MessageId = null,
+    string? CorrelationId = null,
+    string? Provider = null,
+    string? DispatchType = null,
+    string? DispatchState = null,
+    bool WasIdempotent = false)
+{
+    public static WorkflowTaskNotificationResult NotRequested { get; } =
+        new(WorkflowTaskNotificationStatus.NotRequested);
+}
+
 public enum WorkflowIdempotencyState
 {
     Reserved = 1,
@@ -101,6 +127,12 @@ public sealed record CompleteWorkflowTaskCommand(
     WorkflowIdempotencyKey IdempotencyKey,
     WorkflowPayloadHash PayloadHash)
 {
+    /// <summary>
+    /// Authenticated company context supplied by the API from claim <c>emp</c>.
+    /// It is intentionally absent from the HTTP request DTO.
+    /// </summary>
+    public int CompanyId { get; init; }
+
     public bool HasManualSelection => ConnectorId.HasValue
         && string.IsNullOrWhiteSpace(PolicyVersion)
         && string.IsNullOrWhiteSpace(ManagedDestinationPreviewToken);
@@ -155,6 +187,9 @@ public sealed record CompleteWorkflowTaskResult(
     WorkflowTransitionConsistencyMode ConsistencyMode,
     long? AuditLogId)
 {
+    public WorkflowTaskNotificationResult Notification { get; init; } =
+        WorkflowTaskNotificationResult.NotRequested;
+
     /// <summary>
     /// Identifies the state row created by the transition. For existing Normal
     /// transitions it defaults to the historical SuccessorTaskId value.
