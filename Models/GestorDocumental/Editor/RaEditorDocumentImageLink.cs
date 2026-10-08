@@ -8,16 +8,16 @@ namespace MiApp.Models.Models.GestorDocumental.Editor
     public class RaEditorDocumentImageLink
     {
         [Key]
-        [Column("LinkId")]
+        [Column("link_id")]
         public long LinkId { get; set; }
 
-        [Column("DocumentId")]
+        [Column("document_id")]
         public long DocumentId { get; set; }
 
-        [Column("ImageId")]
+        [Column("image_id")]
         public long ImageId { get; set; }
 
-        [Column("CreatedAt")]
+        [Column("created_at")]
         public DateTime? CreatedAt { get; set; }
     }
 }

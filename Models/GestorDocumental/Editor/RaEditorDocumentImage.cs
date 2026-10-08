@@ -8,44 +8,44 @@ namespace MiApp.Models.Models.GestorDocumental.Editor
     public class RaEditorDocumentImage
     {
         [Key]
-        [Column("ImageId")]
+        [Column("image_id")]
         public long ImageId { get; set; }
 
         [Required]
-        [Column("ImageUid")]
+        [Column("image_uid")]
         public string ImageUid { get; set; } = null!;
 
         [Required]
-        [Column("FileName")]
+        [Column("file_name")]
         public string FileName { get; set; } = null!;
 
         [Required]
-        [Column("ContentType")]
+        [Column("content_type")]
         public string ContentType { get; set; } = null!;
 
-        [Column("FileSize")]
+        [Column("file_size")]
         public long FileSize { get; set; }
 
         [Required]
-        [Column("StorageTypeCode")]
+        [Column("storage_type_code")]
         public string StorageTypeCode { get; set; } = null!;
 
-        [Column("ImageBytes")]
+        [Column("image_bytes")]
         public byte[]? ImageBytes { get; set; }
 
-        [Column("StoragePath")]
+        [Column("storage_path")]
         public string? StoragePath { get; set; }
 
-        [Column("PublicUrl")]
+        [Column("public_url")]
         public string? PublicUrl { get; set; }
 
-        [Column("CreatedBy")]
+        [Column("created_by")]
         public string? CreatedBy { get; set; }
 
-        [Column("CreatedAt")]
+        [Column("created_at")]
         public DateTime? CreatedAt { get; set; }
 
-        [Column("DeletedAt")]
+        [Column("deleted_at")]
         public DateTime? DeletedAt { get; set; }
     }
 }
