@@ -8,40 +8,51 @@ namespace MiApp.Models.Models.GestorDocumental.Editor
     public class RaEditorDocument
     {
         [Key]
-        [Column("DocumentId")]
+        [Column("document_id")]
+        [System.Text.Json.Serialization.JsonPropertyName("documentId")]
         public long DocumentId { get; set; }
 
-        [Column("TemplateId")]
+        [Column("template_id")]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         public long? TemplateId { get; set; }
 
-        [Column("TemplateVersion")]
+        [Column("template_version")]
+        [System.Text.Json.Serialization.JsonPropertyName("templateVersion")]
         public int? TemplateVersion { get; set; }
 
-        [Column("DocumentTitle")]
+        [Column("document_title")]
+        [System.Text.Json.Serialization.JsonPropertyName("documentTitle")]
         public string? DocumentTitle { get; set; }
 
         [Required]
-        [Column("FormatCode")]
+        [Column("format_code")]
+        [System.Text.Json.Serialization.JsonPropertyName("formatCode")]
         public string FormatCode { get; set; } = null!;
 
         [Required]
-        [Column("DocumentHtml")]
+        [Column("document_html")]
+        [System.Text.Json.Serialization.JsonPropertyName("documentHtml")]
         public string DocumentHtml { get; set; } = null!;
 
         [Required]
-        [Column("StatusCode")]
+        [Column("status_code")]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public string StatusCode { get; set; } = null!;
 
-        [Column("CreatedBy")]
+        [Column("created_by")]
+        [System.Text.Json.Serialization.JsonPropertyName("createdBy")]
         public string? CreatedBy { get; set; }
 
-        [Column("UpdatedBy")]
+        [Column("updated_by")]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedBy")]
         public string? UpdatedBy { get; set; }
 
-        [Column("CreatedAt")]
+        [Column("created_at")]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public DateTime? CreatedAt { get; set; }
 
-        [Column("UpdatedAt")]
+        [Column("updated_at")]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public DateTime? UpdatedAt { get; set; }
     }
 }
