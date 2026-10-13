@@ -30,9 +30,17 @@ public sealed class RadicationCompletionPolicyRecord
 
 public sealed class WorkflowTerminationPolicyRequest
 {
+    public long IdEstadoRadicado { get; init; }
+
     public long IdTareaWorkflow { get; init; }
 
+    public int IdPlantilla { get; init; }
+
+    public int IdTipoDocEntrante { get; init; }
+
     public int IdUsuarioGestion { get; init; }
+
+    public string? DefaultRadicacionAlias { get; init; }
 
     public string? DefaultWorkflowAlias { get; init; }
 
