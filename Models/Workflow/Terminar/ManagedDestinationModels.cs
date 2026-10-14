@@ -104,6 +104,7 @@ public sealed record WorkflowManagedDestinationResolution
     public int? FlowId { get; init; }
     public int? FlowActivityId { get; init; }
     public long ResponseId { get; init; }
+    public bool ResponseRequiresBinding { get; init; }
     public int TemplateId { get; init; }
     public int InternalResponsibleId { get; init; }
     public int DestinationWorkflowUserId { get; init; }
