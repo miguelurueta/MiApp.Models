@@ -32,6 +32,8 @@ public sealed class WorkflowTerminationPolicyRequest
 {
     public long IdEstadoRadicado { get; init; }
 
+    public int EstadoRadicacion { get; init; }
+
     public long IdTareaWorkflow { get; init; }
 
     public int IdPlantilla { get; init; }
@@ -58,6 +60,10 @@ public sealed class WorkflowTerminationPolicyResolution
     public string? UserMessage { get; init; }
 
     public string? TaskId { get; init; }
+
+    public long TokenVersion { get; init; }
+
+    public string? PolicyVersion { get; init; }
 
     public string? TransitionsPreviewUri { get; init; }
 

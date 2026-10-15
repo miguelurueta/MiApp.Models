@@ -25,6 +25,12 @@ namespace MiApp.Models.Models.Workflow.RutaTrabajo
         [Column("FECHA_INICIO")]
         public DateTime FECHA_INICIO { get; set; }
 
+        [Column("FECHA_SELECCION")]
+        public DateTime? FECHA_SELECCION { get; set; }
+
+        [Column("Duracion_Inicio_Seleccion")]
+        public long Duracion_Inicio_Seleccion { get; set; }
+
         [Column("ESTADO_PRIORIDAD")]
         public int ESTADO_PRIORIDAD { get; set; }
 
