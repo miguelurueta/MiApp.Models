@@ -4,6 +4,7 @@ public enum ConnectorSource { Ruta = 1, Flujo = 2 }
 
 public sealed class RouteTransitionConnectorRecord
 {
+    public string? DestinationActivityName { get; set; }
     public uint Id_Actividad_Siguiente { get; set; }
     public uint Listado_Actividades_Workflow_Id_Actividad { get; set; }
     public int id_Ruta { get; set; }
@@ -21,6 +22,7 @@ public sealed class RouteTransitionConnectorRecord
 
 public sealed class FlowTransitionConnectorRecord
 {
+    public string? DestinationActivityName { get; set; }
     public uint ID_REGISTRO_ACTIVIDAD_ENVIO { get; set; }
     public int wf_flujos_trabajo_ID_WF_FLUJOS_TRABAJO { get; set; }
     public uint ID_ACTIVIDAD_FUENTE { get; set; }
@@ -68,6 +70,8 @@ public sealed record ResolvedTransitionConnector(
     ConnectorRuleSet Rules)
 {
     public int? DestinationWorkflowUserId { get; init; }
+    public int? SourceWorkflowUserId { get; init; }
+    public string? DestinationActivityName { get; init; }
 }
 
 public sealed record ConnectorRuleViolation(
@@ -92,4 +96,23 @@ public sealed record TransitionResolutionContext(
     int? SourceFlowActivityId,
     int? WorkflowId,
     int? EffectiveGroupId,
-    string? WorkflowAlias);
+    string? WorkflowAlias)
+{
+    public long StateId { get; init; }
+    public string? RouteName { get; init; }
+}
+
+public enum TransitionConnectorSelectionStatus
+{
+    Success,
+    AccessDenied,
+    ConfigurationIncomplete,
+    UnexpectedFailure,
+    TaskNotFoundOrInactive,
+    ConcurrencyConflict
+}
+
+public sealed record TransitionConnectorSelectionResult(
+    TransitionConnectorSelectionStatus Status,
+    ConnectorSource? Source,
+    IReadOnlyList<ResolvedTransitionConnector> Connectors);

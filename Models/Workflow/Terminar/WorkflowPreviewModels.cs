@@ -16,14 +16,21 @@ public sealed class WorkflowPreviewTaskRow
     public int ActivityId { get; set; }
     public string ActivityName { get; set; } = string.Empty;
     public int? WorkflowUserId { get; set; }
-    public int FlowId { get; set; }
+    public int? FlowId { get; set; }
     public int FlowActivityId { get; set; }
     public int FlowWorkflowUserId { get; set; }
 }
 
 public sealed class WorkflowPreviewSourceRow
 {
-    public int FlowId { get; set; }
+    public int? FlowId { get; set; }
+}
+
+public sealed class WorkflowFlowActivityRow
+{
+    public int? FlowActivityId { get; set; }
+    public int? FlowId { get; set; }
+    public int? ActivityId { get; set; }
 }
 
 public abstract class WorkflowPreviewConnectorRow
