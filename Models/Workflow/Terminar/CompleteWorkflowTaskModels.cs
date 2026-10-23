@@ -133,6 +133,8 @@ public sealed record CompleteWorkflowTaskCommand(
     /// </summary>
     public int CompanyId { get; init; }
 
+    public string? RequestId { get; init; }
+
     public bool HasManualSelection => ConnectorId.HasValue
         && string.IsNullOrWhiteSpace(PolicyVersion)
         && string.IsNullOrWhiteSpace(ManagedDestinationPreviewToken);
