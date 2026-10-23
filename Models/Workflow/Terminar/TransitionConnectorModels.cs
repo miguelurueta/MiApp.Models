@@ -115,4 +115,7 @@ public enum TransitionConnectorSelectionStatus
 public sealed record TransitionConnectorSelectionResult(
     TransitionConnectorSelectionStatus Status,
     ConnectorSource? Source,
-    IReadOnlyList<ResolvedTransitionConnector> Connectors);
+    IReadOnlyList<ResolvedTransitionConnector> Connectors)
+{
+    public WorkflowTerminationDiagnostic? Diagnostic { get; init; }
+}
