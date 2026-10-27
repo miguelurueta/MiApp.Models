@@ -14,6 +14,8 @@ namespace MiApp.Models.Models.GestionCorrespondencia.AgentContext.ContextoHistor
         public string? FragmentsJson { get; set; }
         public int? PageCount { get; set; }
         public int? FragmentCount { get; set; }
+        public string? MetadataJson { get; set; }
+        public string? ContentHash { get; set; }
         public DateTime? IndexedAt { get; set; }
     }
 }
