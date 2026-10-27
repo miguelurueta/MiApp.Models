@@ -2,6 +2,8 @@ namespace MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContex
 
 public sealed class StorageProcessingOptions
 {
+    public bool Enabled { get; set; } // Explicit rollout gate; false bypasses all new storage work.
+    public int ReconciliationBatchSize { get; set; } = 50;
     public Dictionary<string, string> BaseScopes { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 }
 

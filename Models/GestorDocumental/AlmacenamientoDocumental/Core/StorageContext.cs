@@ -20,6 +20,7 @@ namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core
         public required string RutaTemporalId { get; init; }
         public required string NombreDocumento { get; init; }
         public required IReadOnlyList<string> ArchivosTemporales { get; init; }
+        public MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdmission? ProcessingAdmission { get; set; }
         public string? IpTrans { get; set; }
         public AlmacenarDocumentoCommand? Command { get; set; }
         public StorageCabinetIndexSeedModel? StorageCabinetIndexSeed { get; set; }
