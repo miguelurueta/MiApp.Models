@@ -5,7 +5,8 @@ namespace MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContex
 public sealed record StorageProcessingTransitionContext(
     bool PhysicalConfirmed = false, bool ManifestStable = false, bool PolicyAllowsDispatch = false,
     bool HasJobs = false, bool AllFilesComplete = false, bool RetryableFailure = false,
-    bool CancellationConfirmed = false, bool VersionReplaced = false, bool DuplicateReconciled = false);
+    bool CancellationConfirmed = false, bool VersionReplaced = false, bool DuplicateReconciled = false,
+    bool FailureDetected = false);
 
 public static class StorageProcessingIntentStateMachine
 {
@@ -17,8 +18,8 @@ public static class StorageProcessingIntentStateMachine
         var allowed = from switch
         {
             "waiting_physical_confirmation" => to is "ready" or "paused" or "failed" or "cancelled" or "obsolete",
-            "ready" => to is "paused" or "dispatched" or "cancelled" or "obsolete",
-            "paused" => to is "ready" or "cancelled" or "obsolete",
+            "ready" => to is "paused" or "dispatched" or "cancelled" or "obsolete" || to == "failed" && context.FailureDetected,
+            "paused" => to is "ready" or "cancelled" or "obsolete" || to == "failed" && context.FailureDetected,
             "dispatched" => to is "completed" or "failed" or "obsolete" or "cancelled",
             "failed" => to is "ready" or "paused" or "cancelled" or "obsolete",
             "completed" => to == "obsolete",
