@@ -168,6 +168,7 @@ public sealed record WorkflowAtomicTopology(
     bool HasCrossSchemaWritePrivilege,
     bool IdempotencySchemaContractSatisfied)
 {
+    public bool RequiresManualRadicacionContext { get; init; }
     public bool IsSingleConnectionEligible => WorkflowTableIsInnoDb
         && IdempotencySchemaContractSatisfied
         && (!RequiresRadicacionUpdate || (
