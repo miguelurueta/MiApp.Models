@@ -17,7 +17,10 @@ public enum WorkflowFailureCause
     InvalidEvaluation, Timeout, MissingSchemaObject, AccessDenied,
     ConnectionUnavailable, ForeignKey, DuplicateKey, Concurrency, PersistenceContract,
     NotificationContextUnavailable, NotificationNoRecipient, NotificationDispatchRejected,
-    NotificationNotConfigured, NotificationPartialSuccess, NotificationPersistedWarning
+    NotificationNotConfigured, NotificationPartialSuccess, NotificationPersistedWarning,
+    RadicacionLinkMissing, RadicacionLinkAmbiguous, RadicacionOwnerMismatch,
+    RadicacionPending, RadicacionInitialContextInvalid, RadicacionConfigurationInvalid,
+    RadicacionContextChanged
 }
 
 /// <summary>Only typed, non-sensitive context crosses application layers.</summary>
