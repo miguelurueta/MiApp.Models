@@ -59,6 +59,8 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
 
     public sealed class ConsultaPreviaRadicadoFiltroNormalizado
     {
+        /// <summary>Strings ID/texto de una única opción acreditada; sólo los construye el backend.</summary>
+        public IReadOnlyList<string> ValoresEquivalentes { get; set; } = [];
         public string NombreCanonico { get; set; } = string.Empty;
         public string Columna { get; set; } = string.Empty;
         public string Operador { get; set; } = "contains";
@@ -76,6 +78,8 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
 
     public sealed class ConsultaPreviaRadicadoCampoPermitido
     {
+        /// <summary>Identifica un campo de selección configurado y autorizado por la política de Consulta Previa.</summary>
+        public bool EsSeleccion { get; set; }
         public string NombreCampo { get; set; } = string.Empty;
         public string NombreCanonico { get; set; } = string.Empty;
         public string Columna { get; set; } = string.Empty;
