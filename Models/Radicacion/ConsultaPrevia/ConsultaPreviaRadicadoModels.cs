@@ -1,3 +1,5 @@
+using MiApp.Models.Models.Radicacion.ResolucionDocumental;
+
 namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
 {
     public sealed class ConsultaPreviaRadicadoEstructuraQuery
@@ -40,6 +42,10 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
 
     public sealed class ConsultaPreviaRadicadoQuery
     {
+        /// <summary>Configuración acreditada por el backend para esta lectura; no forma parte del request HTTP.</summary>
+        public PlantillaDocumentalRadicacion? PlantillaResuelta { get; set; }
+        /// <summary>Alias autenticado bajo el que se obtuvo la configuración, para evitar reutilizar otro contexto.</summary>
+        public string? AliasResuelto { get; set; }
         public long IdPlantilla { get; set; }
         public string Tipo { get; set; } = string.Empty;
         public int Page { get; set; } = 1;
@@ -53,6 +59,8 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
 
     public sealed class ConsultaPreviaRadicadoFiltroNormalizado
     {
+        /// <summary>Strings ID/texto de una única opción acreditada; sólo los construye el backend.</summary>
+        public IReadOnlyList<string> ValoresEquivalentes { get; set; } = [];
         public string NombreCanonico { get; set; } = string.Empty;
         public string Columna { get; set; } = string.Empty;
         public string Operador { get; set; } = "contains";
@@ -70,6 +78,8 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
 
     public sealed class ConsultaPreviaRadicadoCampoPermitido
     {
+        /// <summary>Identifica un campo de selección configurado y autorizado por la política de Consulta Previa.</summary>
+        public bool EsSeleccion { get; set; }
         public string NombreCampo { get; set; } = string.Empty;
         public string NombreCanonico { get; set; } = string.Empty;
         public string Columna { get; set; } = string.Empty;
@@ -99,6 +109,10 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
 
     public sealed class ConsultaPreviaRadicadoAutocompleteQuery
     {
+        /// <summary>Tabla y dirección de la plantilla acreditadas antes de consultar sugerencias.</summary>
+        public PlantillaDocumentalRadicacion? PlantillaResuelta { get; set; }
+        /// <summary>Alias autenticado de la resolución documental aportada por el servicio.</summary>
+        public string? AliasResuelto { get; set; }
         public long IdPlantilla { get; set; }
         public string Tipo { get; set; } = string.Empty;
         public string Texto { get; set; } = string.Empty;
@@ -119,6 +133,10 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
 
     public sealed class ConsultaPreviaRadicadoDetalleQuery
     {
+        /// <summary>Identidad persistida contrastada antes de proyectar el detalle del documento.</summary>
+        public IdentidadDocumentalRadicacion? IdentidadResuelta { get; set; }
+        /// <summary>Alias autenticado al que corresponde la identidad resuelta.</summary>
+        public string? AliasResuelto { get; set; }
         public string Radicado { get; set; } = string.Empty;
         public long IdPlantilla { get; set; }
         public string Tipo { get; set; } = string.Empty;
