@@ -223,6 +223,10 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
 
     public sealed class ConsultaPreviaRadicadoRelacionRadicadoModel
     {
+        /// <summary>Identidad contrastada con índice/configuración/fila; sólo circula dentro del backend.</summary>
+        public IdentidadDocumentalRadicacion? IdentidadDocumental { get; set; }
+        /// <summary>Alias autenticado que se acreditó al resolver la identidad.</summary>
+        public string AliasDa { get; set; } = string.Empty;
         public bool Found { get; set; }
         public long IdRadicado { get; set; }
         public long IdPlantilla { get; set; }
@@ -234,6 +238,12 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
 
     public sealed class ConsultaPreviaRadicadoAnexarExpedienteCommand
     {
+        /// <summary>Origen preparado que la escritura debe revalidar sin sustituir su identidad.</summary>
+        public IdentidadDocumentalRadicacion? IdentidadOrigen { get; set; }
+        /// <summary>Destino preparado, independiente de tabla o modalidad del origen.</summary>
+        public IdentidadDocumentalRadicacion? IdentidadDestino { get; set; }
+        /// <summary>Contexto autenticado al que pertenecen las identidades preparadas.</summary>
+        public string AliasDa { get; set; } = string.Empty;
         public string RadicadoOrigen { get; set; } = string.Empty;
         public string? RadicadoDestino { get; set; }
         public long? IdRadicacionTemporal { get; set; }
@@ -246,6 +256,12 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
 
     public sealed class ConsultaPreviaRadicadoRelacionCommand
     {
+        /// <summary>Origen preparado que la escritura debe revalidar sin sustituir su identidad.</summary>
+        public IdentidadDocumentalRadicacion? IdentidadOrigen { get; set; }
+        /// <summary>Destino preparado, independiente de tabla o modalidad del origen.</summary>
+        public IdentidadDocumentalRadicacion? IdentidadDestino { get; set; }
+        /// <summary>Contexto autenticado al que pertenecen las identidades preparadas.</summary>
+        public string AliasDa { get; set; } = string.Empty;
         public string RadicadoOrigen { get; set; } = string.Empty;
         public string? RadicadoDestino { get; set; }
         public long? IdRadicacionTemporal { get; set; }
