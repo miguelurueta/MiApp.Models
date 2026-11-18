@@ -202,6 +202,25 @@ namespace MiApp.Models.Models.Radicacion.ConsultaPrevia
 
     public sealed class ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel
     {
+        /// <summary>Identidad acreditada por configuración, índice y documento; no se publica en el preview.</summary>
+        public IdentidadDocumentalRadicacion? IdentidadDocumental { get; set; }
+        /// <summary>Alias autenticado al que pertenecen documento y referencias.</summary>
+        public string AliasDa { get; set; } = string.Empty;
+        /// <summary>Indica que existe un mapeo de roles respaldado por el escritor del contexto.</summary>
+        public bool MapeoAcreditado { get; set; }
+        /// <summary>Nombre del catálogo externo consultado por el ID acreditado; sólo contrasta coherencia y nunca busca identidad por texto.</summary>
+        public string? NombreTerceroExterno { get; set; }
+        /// <summary>Clave primaria de la fila proyectada, contrastada con el detalle previo.</summary>
+        public long IdRadicado { get; set; }
+        /// <summary>Plantilla de la fila; no se deduce de su modalidad.</summary>
+        public long IdPlantilla { get; set; }
+        /// <summary>Consecutivo completo proyectado junto con los IDs.</summary>
+        public string Radicado { get; set; } = string.Empty;
+        /// <summary>Texto documental del remitente en el mismo estado leído que sus referencias.</summary>
+        public string? RemitenteTexto { get; set; }
+        /// <summary>Texto documental del destinatario; no se usa para buscar una persona por nombre.</summary>
+        public string? DestinatarioTexto { get; set; }
+
         public long? IdTerceroExterno { get; set; }
         public long? IdRemitenteInterno { get; set; }
     }
