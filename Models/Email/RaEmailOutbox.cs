@@ -6,6 +6,8 @@ namespace MiApp.Models.Models.Email;
 [Table("ra_email_outbox")]
 public sealed class RaEmailOutbox
 {
+    [Column("cantidad_adjuntos")] public int CantidadAdjuntos { get; set; }
+    [MaxLength(64), Column("hash_manifiesto_adjuntos")] public string? HashManifiestoAdjuntos { get; set; }
     [Key]
     [Column("id_email_outbox")]
     public int IdEmailOutbox { get; set; }
