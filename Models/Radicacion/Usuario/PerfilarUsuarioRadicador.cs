@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -104,6 +104,10 @@ namespace MiApp.Models.Models.Radicacion.Usuario
         public int PermisoRadicacionInternaConsulta { get; set; }
         [Required]
         public int RaPermisoIprimeRadicado { get; set; }
+        /// <summary>Permite cambiar tipología únicamente en el módulo de este perfil; 0 deniega.</summary>
+        [Required]
+        public int UTIL_RA_UPDATE_TIPOLOGIA { get; set; }
+
     }
 
 }

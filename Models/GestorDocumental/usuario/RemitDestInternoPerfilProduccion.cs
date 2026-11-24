@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -277,6 +277,10 @@ namespace MiApp.Models.Models.GestorDocumental.usuario
 
         [Required]
         public int UTIL_GCOR_CTX_HIST_INDEX_OPERAR { get; set; }
+        /// <summary>Permite cambiar tipología únicamente en el módulo de este perfil; 0 deniega.</summary>
+        [Required]
+        public int UTIL_PR_UPDATE_TIPOLOGIA { get; set; }
+
     }
 
 
