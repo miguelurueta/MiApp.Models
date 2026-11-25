@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MiApp.Models.Models.Workflow.Usuario
@@ -206,6 +206,10 @@ namespace MiApp.Models.Models.Workflow.Usuario
 
         [Required]
         public int UTIL_SII_MODULO_MIGRACION { get; set; }
+        /// <summary>Permite cambiar tipología únicamente en el módulo de este perfil; 0 deniega.</summary>
+        [Required]
+        public int UTIL_WF_UPDATE_TIPOLOGIA { get; set; }
+
     }
 
 }
