@@ -3,8 +3,22 @@ namespace MiApp.Models.Models.GestorDocumental.ContextoDocumental
     public enum ContextoDocumentalResolutionSource
     {
         Radicacion = 1,
-        Workflow = 2
+        Workflow = 2,
+        Produccion = 3,
+        Docuarchi = 4,
+        Migracion = 5
     }
+
+    /// <summary>Referencias técnicas del origen, sin datos de autorización del cliente.</summary>
+    /// <param name="NombreGabinete">Gabinete seleccionado o redundancia a contrastar.</param>
+    /// <param name="IdDocumento">Documento dentro del gabinete, sin significado de permiso.</param>
+    /// <param name="IdRegistroProduccionDocumental">Registro unsigned de Producción como cadena decimal.</param>
+    /// <param name="IdRegistroMigracion">Registro unsigned de Migración como cadena decimal.</param>
+    /// <param name="IdExpediente">Referencia del contexto de Producción, validado por su módulo.</param>
+    public sealed record ReferenciaOrigenDocumental(
+        string? NombreGabinete = null, long? IdDocumento = null,
+        string? IdRegistroProduccionDocumental = null, string? IdRegistroMigracion = null,
+        int? IdExpediente = null);
 
     public sealed class ContextoDocumentalResolutionRequest
     {
@@ -26,6 +40,8 @@ namespace MiApp.Models.Models.GestorDocumental.ContextoDocumental
         public string CampoRadicado { get; init; } = string.Empty;
         public int? IdTareaWorkflow { get; init; }
         public string BusinessKey { get; init; } = string.Empty;
+        public ReferenciaOrigenDocumental? ReferenciaOrigen { get; init; }
+        public string[]? CamposGabinete { get; init; }
     }
 
     public static class ContextoDocumentalPolicyCatalog
