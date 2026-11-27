@@ -93,6 +93,9 @@ public sealed record WorkflowManagedDestinationRequest(
 /// </summary>
 public sealed record WorkflowManagedDestinationResolution
 {
+    /// <summary>Distinción de lectura observada, sin modificar Status ni los requisitos de IsReady.</summary>
+    public WorkflowManagedDestinationProblem Problem { get; init; }
+
     public WorkflowManagedDestinationStatus Status { get; init; }
     public long RadicacionStateId { get; init; }
     public long TaskId { get; init; }
@@ -161,3 +164,9 @@ public sealed record ManagedDestinationPreviewTokenPayload(
     string Fingerprint,
     DateTimeOffset IssuedAtUtc,
     DateTimeOffset ExpiresAtUtc);
+/// <summary>Conserva condiciones de lectura que el estado gestionado público del módulo agrupa.</summary>
+public enum WorkflowManagedDestinationProblem
+{
+    None, RadicationMissing, RadicationAmbiguous, RadicationInvalidConfiguration,
+    DestinationMissing, DestinationAmbiguous, DestinationInvalidConfiguration
+}
