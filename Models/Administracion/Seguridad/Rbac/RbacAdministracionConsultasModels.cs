@@ -1,7 +1,7 @@
 namespace MiApp.Models.Models.Administracion.Seguridad.Rbac;
 
-/// <summary>Identifica exclusivamente las ocho consultas de SCRUM-504.</summary>
-public enum RbacConsultaTipo { Perfiles, Perfil, Permisos, PerfilPermisos, PerfilUsuarios, UsuarioPerfiles, UsuarioEfectivos, Auditoria }
+/// <summary>Identifica exclusivamente las consultas administrativas de SCRUM-504.</summary>
+public enum RbacConsultaTipo { Perfiles, Perfil, Permisos, PerfilPermisos, PerfilUsuarios, UsuarioPerfiles, UsuarioEfectivos, Auditoria, PerfilCatalogoPermisos, Usuarios }
 
 /// <summary>Criterios internos validados por el servicio; no contiene SQL ni alias recibido del cliente.</summary>
 public sealed class RbacConsultaCriterios
@@ -14,6 +14,7 @@ public sealed class RbacConsultaCriterios
     public string? Buscar { get; init; }
     public bool? Activo { get; init; }
     public bool? RelacionActiva { get; init; }
+    public string? EstadoAsignacion { get; init; }
     public string? Modulo { get; init; }
     public string? Origen { get; init; }
     public string? Familia { get; init; }
@@ -32,6 +33,14 @@ public sealed class RbacConsultaFila
     public string? Descripcion { get; set; }
     public string Modulo { get; set; } = "";
     public bool Activo { get; set; }
+    /// <summary>Total de vínculos permiso-perfil, incluso inactivos.</summary>
+    public long PermisosVinculados { get; set; }
+    /// <summary>Vínculos activos con permiso activo; configuración, independiente del estado del perfil.</summary>
+    public long PermisosActivos { get; set; }
+    /// <summary>Total de membresías del perfil, incluso revocadas.</summary>
+    public long UsuariosVinculados { get; set; }
+    /// <summary>Membresías activas de personas activas; independiente del estado del perfil.</summary>
+    public long UsuariosActivos { get; set; }
     public DateTime CreadoEn { get; set; }
     public uint? CreadoPor { get; set; }
     public DateTime? ActualizadoEn { get; set; }
@@ -45,6 +54,11 @@ public sealed class RbacConsultaFila
     public uint? RevocadoPor { get; set; }
     public uint UsuarioId { get; set; }
     public string Login { get; set; } = "";
+    public long OtrosPerfilesActivos { get; set; }
+    public string EstadoAsignacion { get; set; } = "ausente";
+    public bool? RelacionContextualActiva { get; set; }
+    public DateTime? AsignacionContextualEn { get; set; }
+    public IReadOnlyList<RbacPerfilOrigenModelo> PerfilesOrigenDetalle { get; set; } = Array.Empty<RbacPerfilOrigenModelo>();
     public bool UsuarioActivo { get; set; }
     public string Origen { get; set; } = "";
     public ulong EventoId { get; set; }
@@ -65,3 +79,10 @@ public sealed class RbacConsultaFila
 /// <param name="Filas">Filas del filtro acotadas a la página.</param>
 /// <param name="Total">Total global del filtro, no filas de la página.</param>
 public sealed record RbacConsultaPagina(RbacConsultaFila[] Filas, int Total);
+
+/// <summary>Origen interno con código y nombre del perfil activo que concede el permiso.</summary>
+public sealed class RbacPerfilOrigenModelo
+{
+    public string Codigo { get; set; } = "";
+    public string Nombre { get; set; } = "";
+}
