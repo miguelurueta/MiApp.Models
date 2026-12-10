@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 namespace MiApp.Models.Models.Administracion.Seguridad.Rbac;
 
 /// <summary>Contrato interno de comando para SCRUM-505/506; nunca es un actor o ámbito proporcionado por HTTP.</summary>
@@ -15,6 +16,9 @@ public sealed class RbacComandoCompartido
     public string? Descripcion { get; init; }
     public string? NombreEsperado { get; init; }
     public string? DescripcionEsperada { get; init; }
+    /// <summary>Huella revisada para cuatro comandos; null se omite para conservar huellas de contratos anteriores.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? HuellaImpactoEsperada { get; init; }
 }
 
 /// <summary>Resultado contractual mínimo durable, sin body, motivo privado, tokens o proyecciones de persona.</summary>
