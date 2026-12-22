@@ -15,6 +15,9 @@ public sealed record StorageProcessingManifestDescriptor(StorageProcessingCanoni
 public sealed record StorageProcessingEffectivePolicy(bool Enabled, bool Paused, string? ProfileKey, string? ProfileVersion, ulong? MaxBytes, int? MaxPages, long BaseRevision, long CabinetRevision)
 {
     public bool CanDispatch => Enabled && !Paused;
+    /// <summary>OFFICE en nuevas políticas Office; null conserva exactamente el JSON OCR histórico.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? ProcessorType { get; init; }
 }
 
 public sealed class StorageProcessingException(string code, Exception? cause = null) : Exception(code, cause)

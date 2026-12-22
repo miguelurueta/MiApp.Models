@@ -70,6 +70,24 @@ public static class StorageProcessingCanonicalIdentity
             p.OutputPdfMode, p.PdfaVersion, Bool(p.ValidatePdfa), p.PdfaFailureAction, CanonicalJson(p.RetryPolicyJson),
             e.EngineKey, e.Provider, e.Languages, Number(e.TimeoutSeconds), Number(e.MaxParallelJobs)).Digest;
     }
+    /// <summary>Calcula una huella Office separada de la huella OCR histórica, incluyendo opciones que afectan extracción y conversión.</summary>
+    /// <param name="perfil">Perfil Office explícito con límites, modos y política de artefactos.</param>
+    /// <param name="motor">Motor Office y configuración ejecutable acreditada.</param>
+    /// <param name="maximoBytes">Límite efectivo de entrada del ámbito.</param>
+    /// <param name="maximoPaginas">Límite efectivo de páginas del ámbito, si está configurado.</param>
+    /// <returns>SHA256 opaco de la configuración canónica; no publica rutas ni modifica la identidad física.</returns>
+    public static string CalcularVersionPerfilOffice(MiApp.Models.Models.DocumentProcessing.Office.OfficeProfileConfig perfil,
+        MiApp.Models.Models.DocumentProcessing.Office.OfficeEngineConfig motor, ulong? maximoBytes, int? maximoPaginas)
+    {
+        return Encode("storage-office-profile-v1", Required(perfil.ProfileKey, 80), perfil.FileExtensions,
+            perfil.EnableTextExtraction ? "1" : "0", perfil.EnableLegacyConversion ? "1" : "0", Number(perfil.MaxChars),
+            perfil.MaxConvertedFileBytes.HasValue ? Number(perfil.MaxConvertedFileBytes.Value) : null,
+            perfil.OutputDocumentMode, perfil.ConversionFailureAction, CanonicalJson(perfil.RetryPolicyJson), perfil.ArtifactPolicy,
+            motor.EngineKey, motor.Provider, motor.SupportedExtensions, Number(motor.TimeoutSeconds), Number(motor.MaxParallelJobs),
+            CanonicalJson(motor.ExecutableConfigJson), maximoBytes.HasValue ? Number(maximoBytes.Value) : null,
+            maximoPaginas.HasValue ? Number(maximoPaginas.Value) : null).Digest;
+    }
+
     public static string? CanonicalJson(string? json)
     {
         if (json is null) return null;
