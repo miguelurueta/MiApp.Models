@@ -15,6 +15,12 @@ public sealed class SolicitudContextoProyeccion
     public bool InventarioCompleto { get; init; }
     public IReadOnlyList<SolicitudDocumentoProyeccion> Documentos { get; init; } = [];
     public SolicitudCheckpointAvance? Checkpoint { get; init; }
+    /// <summary>Referencias mínimas para seguimiento durable; null conserva el contrato histórico de persistencia.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public SolicitudSeguimientoIndexacion? Seguimiento { get; init; }
+    /// <summary>Fencing interno de la reserva; no participa en la identidad ni en el hash de proyección.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public SolicitudLeaseIndexacion? ReservaSeguimiento { get; init; }
 }
 
 /// <summary>Asociacion vigente a un documento y a referencias emitidas por el nucleo; no contiene texto.</summary>
@@ -101,6 +107,13 @@ public static class SolicitudContextoReglas
             proyeccion.IdTareaWf <= 0 || proyeccion.IdSolicitud <= 0)
             throw new StorageProcessingException("SOLICITUD_CONTEXTO_PROYECCION_INVALIDA");
         if (proyeccion.Radicado is not null) StorageProcessingCanonicalIdentity.Required(proyeccion.Radicado, 120);
+        if (proyeccion.Seguimiento is { } seguimiento && (seguimiento.UsuarioGestion <= 0 || seguimiento.UsuarioDocumental <= 0
+            || seguimiento.Empresa <= 0 || seguimiento.Modulo <= 0 || seguimiento.Radicado != proyeccion.Radicado
+            || seguimiento.Origen is not ("RADICACION" or "WORKFLOW" or "GESTION_RESPUESTA")))
+            throw new StorageProcessingException("SOLICITUD_INDEXACION_SEGUIMIENTO_INVALIDO");
+        if (proyeccion.ReservaSeguimiento is { } reserva && (proyeccion.Seguimiento is null || reserva.EventoId <= 0 || reserva.Ciclo <= 0
+            || string.IsNullOrWhiteSpace(reserva.Propietario)))
+            throw new StorageProcessingException("SOLICITUD_INDEXACION_LEASE_PERDIDO");
         var documentos = new HashSet<string>(StringComparer.Ordinal);
         foreach (var documento in proyeccion.Documentos)
         {
